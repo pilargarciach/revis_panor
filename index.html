@@ -75,6 +75,7 @@ textarea.just{min-height:260px;font-size:.9rem}
   <span class="rol-badge" id="rol-badge"></span>
 </header>
 <nav>
+  <button type="button" data-tab="p4">Descargas</button>
   <button type="button" data-tab="p0" class="activo">Inicio · Rol</button>
   <button type="button" data-tab="p1" data-rol="editor">Rúbrica 1 · Preevaluación editorial</button>
   <button type="button" data-tab="p2" data-rol="evaluador">Rúbrica 2 · Evaluación por pares</button>
@@ -215,6 +216,26 @@ textarea.just{min-height:260px;font-size:.9rem}
   <footer class="creditos">
   Creado por María del Pilar García-Chitiva · © 2026. Todos los derechos reservados.
 </footer>
+
+  <!-- DESCARGAS -->
+  <section class="panel" id="p4">
+    <div class="tarjeta">
+      <h2>Descargas</h2>
+      <p class="nota">Archivos generados a partir de las mismas rúbricas de esta herramienta.</p>
+      <h3>Rúbricas en Word</h3>
+      <p class="nota">Plantillas en formato horizontal para diligenciar, imprimir o compartir con el comité editorial.</p>
+      <div class="acciones">
+        <button type="button" class="btn prim" id="d-r1w">Rúbrica 1 · Preevaluación editorial (Word)</button>
+        <button type="button" class="btn prim" id="d-r2w">Rúbrica 2 · Evaluación por pares (Word)</button>
+      </div>
+      <h3>Rúbrica 2 en Excel</h3>
+      <p class="nota">Una hoja por tipología, con lista desplegable de niveles y fórmulas de ponderación, criterios críticos y concepto. Solo se editan las celdas amarillas.</p>
+      <div class="acciones"><button type="button" class="btn prim" id="d-r2x">Rúbrica 2 con fórmulas (Excel)</button></div>
+      <h3>Formularios de evaluación del OJS</h3>
+      <p class="nota">Guía con el texto exacto de cada ítem para crear los formularios en OJS y la lista de comprobación del envío.</p>
+      <div class="acciones"><button type="button" class="btn prim" id="d-ojs">Guía de configuración OJS (Word)</button></div>
+    </div>
+  </section>
 
 </main>
 
@@ -658,6 +679,209 @@ document.getElementById("f-cargar").onchange=e=>{const f=e.target.files[0];if(!f
  rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d.r1||!d.r2)throw 0;S=normalizar(d);guardar();sincronizar();renderR1();renderR2();aplicarRol()}catch(x){alert("El archivo no corresponde a una evaluación válida.")}};rd.readAsText(f);e.target.value=""};
 document.getElementById("b-nuevo").onclick=()=>{if(confirm("¿Borrar la evaluación actual y empezar una nueva? Guarde antes el JSON si lo necesita.")){const rol=S.rol;S=nuevoEstado();S.rol=rol;guardar();sincronizar();renderR1();renderR2();aplicarRol()}};
 
+/* ================= DESCARGAS: RÚBRICAS EN WORD, EXCEL Y GUÍA OJS ================= */
+const CREDITO="Rúbricas creadas por María del Pilar García-Chitiva. © 2026. Todos los derechos reservados.";
+const PIE2=()=>W.p(CREDITO,{i:true,sz:16,c:"5B6675"});
+const ESCALA=[["4","Sobresaliente","Cumple plenamente; no requiere cambios."],["3","Adecuado","Cumple con ajustes menores de forma o precisión."],["2","Requiere mejoras","Deficiencias importantes subsanables con una revisión mayor."],["1","Insuficiente","Ausente o con fallas que comprometen la validez del estudio."],["NA","No aplica","No corresponde a la tipología o al enfoque."]];
+const CONCEPTOS=[["90 o más y todos los ★ con 3 o más","Aprobado sin modificaciones"],["60 a 89, o 90 o más con algún ★ en 2; ningún ★ en 1","Aprobado con modificaciones"],["Menos de 60, o cualquier ★ en 1","Rechazado"]];
+const OPC="4 Sobresaliente; 3 Adecuado; 2 Requiere mejoras; 1 Insuficiente; No aplica";
+function estructuraDe(tipo){
+ if(tipo==="empirico")return [D1,D2,{id:"D3",t:"D3. Coherencia metodológica",w:25,items:TRONCO.concat(MODA,MODB,MODC)},D4,D5,D6,D7,D8];
+ const n=NOEMP[tipo];return [D1,D2,{id:"D3",t:n.d3t,w:25,items:n.d3},{id:"D45",t:n.d45t,w:30,items:n.d45},D6,D7,D8]}
+function docxOri(body,horizontal){
+ const pg=horizontal?'<w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>':'<w:pgSz w:w="12240" w:h="15840"/>';
+ const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document '+NSW+'><w:body>'+body+'<w:sectPr>'+pg+'<w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
+ return zip([
+  {name:"[Content_Types].xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'},
+  {name:"_rels/.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+  {name:"word/_rels/document.xml.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+  {name:"word/document.xml",data:doc},
+  {name:"word/styles.xml",data:STYLES}])}
+function caja(n){return '<w:tbl><w:tblPr><w:tblStyle w:val="Tabla"/><w:tblW w:w="13680" w:type="dxa"/></w:tblPr><w:tblGrid><w:gridCol w:w="13680"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="13680" w:type="dxa"/></w:tcPr>'+Array(n).fill('<w:p/>').join("")+'</w:tc></w:tr></w:tbl>'+W.p("")}
+const LINEA="______________________________";
+
+/* ---- Rúbrica 1 en Word ---- */
+function plantillaR1(){
+ let b=ENCAB()+W.h1("Rúbrica 1. Preevaluación editorial");
+ b+=W.p("Instrumento para verificar la pertinencia temática, la tipología, las condiciones de postulación, las normas de presentación y las políticas de la revista antes de asignar evaluadores.",{al:"both"});
+ b+=W.kv("Código OJS",LINEA)+W.kv("Título del manuscrito",LINEA+LINEA)+W.kv("Fecha de recepción",LINEA)+W.kv("Editor responsable",LINEA)+W.kv("Tipología declarada",LINEA)+W.kv("Subárea",LINEA)+W.kv("Similitud Compilatio (%)",LINEA);
+ b+=W.h2("Instrucciones")+W.txt("Registro: C cumple · P cumple parcialmente · N no cumple · NA no aplica.\nCarácter: Eliminatorio (si se marca N, el manuscrito se rechaza sin evaluación) · Subsanable (si se marca P o N, se devuelve para ajustes) · Informativo y Valoración editorial (no inciden en la decisión, pero se registran).\nEn la columna de observaciones, anote la evidencia y su ubicación en el manuscrito; ese registro sustenta la justificación.");
+ R1.forEach(s=>{b+=W.h3(s.s)+W.tabla(["Nº","Criterio","Qué verificar","Carácter","Registro","Observación"],s.items.map(it=>[it.id,it.t,it.q,CAR[it.c],"☐ C   ☐ P\n☐ N   ☐ NA",""]),[600,2300,5200,1300,1500,2780])});
+ b+=W.h2("Regla de decisión")+W.txt("1. Rechazo sin evaluación: algún criterio eliminatorio con registro N.\n2. Devolución para ajustes: ningún eliminatorio en N, pero algún subsanable (o eliminatorio) con registro P o N.\n3. Envío a evaluación por pares: todos los criterios eliminatorios y subsanables con registro C o NA.");
+ b+=W.h2("Decisión")+W.p("☐ Enviar a evaluación por pares        ☐ Devolver para ajustes        ☐ Rechazo sin evaluación");
+ b+=W.h3("Justificación (criterios incumplidos, evidencia y motivo)")+caja(8);
+ b+=W.h3("Observaciones para el autor")+caja(5);
+ b+=PIE2();
+ bajar("Rubrica_1_Preevaluacion_editorial_PANORAMA.docx",docxOri(b,true))}
+
+/* ---- Rúbrica 2 en Word ---- */
+function plantillaR2(){
+ let b=ENCAB()+W.h1("Rúbrica 2. Evaluación por pares: calidad científica y coherencia metodológica");
+ b+=W.kv("Código OJS",LINEA)+W.kv("Título del manuscrito",LINEA+LINEA)+W.kv("Código del evaluador",LINEA)+W.kv("Fecha",LINEA);
+ b+=W.p("Tipología:   ☐ Investigación empírica   ☐ Revisión, metaanálisis o bibliometría   ☐ Reflexión   ☐ Sistematización de experiencias");
+ b+=W.p("Enfoque (solo empírico):   ☐ Cuantitativo   ☐ Cualitativo   ☐ Mixto");
+ b+=W.p("☐ Declaro que no tengo conflicto de interés con este manuscrito.");
+ b+=W.h2("Escala de calificación")+W.tabla(["Nivel","Denominación","Descriptor"],ESCALA,[1200,2500,9980]);
+ b+=W.h2("Ponderación y cálculo")+W.tabla(["Dimensión","Peso (empírico)","Peso (no empírico)"],[["D1. Título, resumen y palabras clave","10","10"],["D2. Introducción y planteamiento del problema","15","15"],["D3. Coherencia metodológica o rigor del método","25","25"],["D4. Resultados","15","30 (D4 + D5)"],["D5. Discusión","15","—"],["D6. Conclusiones","5","5"],["D7. Escritura, estructura y referencias","10","10"],["D8. Ética e integridad","5","5"]],[7680,3000,3000]);
+ b+=W.txt("Puntaje de cada dimensión = (promedio de sus criterios / 4) × peso. Los NA se excluyen; si una dimensión queda sin calificar, el total se reescala a 100.\nCriterios críticos (★): si alguno recibe 1, el concepto es Rechazado; si alguno recibe 2, el concepto no puede ser Aprobado sin modificaciones.");
+ b+=W.tabla(["Condición","Concepto"],CONCEPTOS,[8680,5000]);
+ const cab=["Nº","Criterio","Nivel 4 (lo esperado)","Alertas (niveles 1 a 2)","Nivel","Observación (evidencia y ubicación)"];
+ const anchos=[700,2000,4300,3000,1400,2280];
+ const fila=it=>[it.id+(it.k?" ★":""),it.t,it.n4,it.al,"☐1  ☐2  ☐3\n☐4  ☐NA",""];
+ b+=W.h2("Parte I. Investigación empírica");
+ estructuraDe("empirico").forEach(d=>{
+  b+=W.h3(d.t+" (peso "+d.w+")");
+  if(d.id==="D3"){
+   const grupos=[];d.items.forEach(it=>{let g=grupos.find(x=>x.g===it.g);if(!g){g={g:it.g,items:[]};grupos.push(g)}g.items.push(it)});
+   grupos.forEach(g=>{b+=W.p(g.g+(g.g==="Tronco común"?"":" · diligencie solo el módulo que corresponda al enfoque"),{b:true});b+=W.tabla(cab,g.items.map(fila),anchos)});
+  }else b+=W.tabla(cab,d.items.map(fila),anchos)});
+ ["revision","reflexion","sistematizacion"].forEach(t=>{
+  const n=NOEMP[t];
+  b+=W.h2("Parte II. "+TIPOS[t])+W.p("Se aplican D1, D2, D6, D7 y D8 de la Parte I. D3, D4 y D5 se reemplazan por:",{i:true});
+  b+=W.h3(n.d3t+" (peso 25)")+W.tabla(cab,n.d3.map(fila),anchos);
+  b+=W.h3(n.d45t+" (peso 30)")+W.tabla(cab,n.d45.map(fila),anchos)});
+ b+=W.h2("Hoja de puntaje")+W.tabla(["Dimensión","Peso","Promedio (1 a 4)","Puntaje"],[["D1","","",""],["D2","","",""],["D3","","",""],["D4 (o D4 + D5)","","",""],["D5","","",""],["D6","","",""],["D7","","",""],["D8","","",""],["Total ponderado (0 a 100)","","",""]],[7680,2000,2000,2000]);
+ b+=W.p("Concepto:   ☐ Aprobado sin modificaciones   ☐ Aprobado con modificaciones   ☐ Rechazado",{b:true});
+ b+=W.h2("Comentarios para los autores")+W.p("No indique el concepto en esta sección.",{i:true,sz:18});
+ b+=W.h3("Resumen del estudio (3 a 5 frases)")+caja(4)+W.h3("Comentarios mayores (numerados por importancia: problema, evidencia y cómo resolverlo)")+caja(8)+W.h3("Comentarios menores")+caja(5);
+ b+=W.h2("Comentarios confidenciales para el editor")+W.p("Prioridad para la revista:   ☐ Alta   ☐ Media   ☐ Baja")+W.h3("Justificación del concepto")+caja(8);
+ b+=PIE2();
+ bajar("Rubrica_2_Evaluacion_por_pares_PANORAMA.docx",docxOri(b,true))}
+
+/* ---- Guía OJS en Word ---- */
+const LISTA_OJS=[
+ "El manuscrito es inédito y no se encuentra en evaluación simultánea en otra revista.",
+ "El manuscrito corresponde a una de las tipologías de la revista (investigación empírica, revisión o sistematización de literatura, reflexión o sistematización de experiencias educativas) y respeta la extensión máxima: 8.000 palabras sin referencias, o 7.000 en sistematización de experiencias.",
+ "La estructura corresponde a la exigida para la tipología en las directrices para autores.",
+ "Todos los autores tienen ORCID activo, registrado en el OJS.",
+ "El archivo del manuscrito está anonimizado: no contiene nombres, filiaciones ni datos que permitan identificar la autoría, ni en el texto ni en las propiedades del archivo.",
+ "Se diligenció el formato de información de autores y se cargó como archivo independiente del manuscrito, que está en formato Word.",
+ "El título (máximo 15 palabras), el resumen (máximo 300 palabras, con objetivo, método, resultados destacados y punto central de la discusión) y las palabras clave (3 a 5, del Tesauro de la UNESCO) se presentan en español, inglés y portugués.",
+ "El texto usa Times New Roman 12 o Arial 11, el interlineado y la sangría indicados para la tipología, y niveles de titulación, tablas, figuras, citas y referencias según las normas APA (7.ª ed.).",
+ "Todas las citas están en la lista de referencias y todas las referencias se citan en el texto.",
+ "Si el estudio involucra personas, se declaran el aval ético y el consentimiento informado, y el asentimiento y el consentimiento de los acudientes cuando participan menores.",
+ "Los autores aceptan la publicación en acceso abierto bajo la licencia CC BY-NC-ND 4.0, sin costos de envío ni de procesamiento."];
+function guiaOJS(){
+ let b=ENCAB()+W.h1("Guía para configurar los formularios de evaluación en OJS");
+ b+=W.txt("Esta guía traslada las rúbricas de la revista PANORAMA a la configuración de OJS. Las tablas indican el texto exacto de cada ítem para copiarlo y pegarlo.");
+ b+=W.h2("1. Dónde se crean los formularios");
+ b+=W.txt("En OJS 3.3 y 3.4: Configuración › Flujo de trabajo › Revisión › Formularios de revisión › Crear formulario de revisión. Los nombres de los menús pueden variar levemente según la versión y el idioma de la instalación; verifique las etiquetas en su OJS.\nPara cada formulario: escriba el título y la descripción, guarde, abra el formulario y, en «Ítems del formulario», use «Añadir ítem» para cada fila de las tablas. En cada ítem se define el texto, la descripción, el tipo de respuesta, si es obligatorio y si se incluye en el mensaje que reciben los autores.\nDespués, active el formulario y selecciónelo al asignar cada evaluador, según la tipología del manuscrito.");
+ b+=W.h2("2. Rúbrica 1 en OJS");
+ b+=W.txt("OJS no ofrece formularios de revisión para el editor. Se recomienda:\na) Trasladar a la «Lista de comprobación del envío» (Configuración › Flujo de trabajo › Envío) los criterios que el autor puede declarar. El autor debe marcar cada ítem antes de enviar.\nb) Aplicar la Rúbrica 1 completa con la herramienta web o la plantilla en Word, y registrar la decisión en OJS: enviar a revisión, solicitar revisiones o rechazar el envío.");
+ b+=W.h3("Ítems sugeridos para la lista de comprobación del envío")+W.txt(LISTA_OJS.map((x,i)=>(i+1)+". "+x).join("\n"));
+ b+=W.h2("3. Rúbrica 2 en OJS: un formulario por tipología");
+ b+=W.txt("Se crean cuatro formularios, uno por tipología. Convenciones de las tablas: «Opción única» corresponde a «Botones de opción (elegir solo uno)»; «Texto extenso», a «Cuadro de texto extenso»; «Texto corto», a «Cuadro de texto de una línea»; «Casilla», a «Casillas de verificación». «Visible para autores» corresponde a la opción que incluye el ítem en el mensaje que reciben los autores. Las calificaciones no se muestran a los autores; las observaciones por dimensión sí.\nOJS no calcula el puntaje: el evaluador lo obtiene con la herramienta web o la hoja de Excel y lo registra en el ítem correspondiente.");
+ ["empirico","revision","reflexion","sistematizacion"].forEach((t,k)=>{
+  b+=W.h3("Formulario "+(k+1)+". PANORAMA · "+TIPOS[t]);
+  b+=W.kv("Título del formulario","PANORAMA · Evaluación de "+TIPOS[t].charAt(0).toLowerCase()+TIPOS[t].slice(1));
+  b+=W.kv("Descripción","Califique cada criterio con la escala 4 Sobresaliente, 3 Adecuado, 2 Requiere mejoras, 1 Insuficiente o No aplica. Los criterios ★ son críticos: un 1 en cualquiera de ellos implica rechazo, y un 2 impide el concepto «Aprobado sin modificaciones». Registre la evidencia en las observaciones de cada dimensión. Los comentarios para los autores y los comentarios confidenciales se escriben en los campos propios de OJS.");
+  const filas=[];let n=0;
+  estructuraDe(t).forEach(d=>{
+   d.items.forEach(it=>{n++;const mod=it.g&&it.g!=="Tronco común";
+    filas.push([String(n),it.id+(it.k?" ★ ":" ")+it.t+(mod?" ("+it.g+")":""),"Lo esperado: "+it.n4+(mod?" Responda «No aplica» si el estudio no usa este enfoque.":""),"Opción única",OPC,"Sí","No"])});
+   n++;filas.push([String(n),"Observaciones sobre "+d.t,"Evidencia y ubicación (sección, tabla o párrafo) que sustentan las calificaciones de esta dimensión.","Texto extenso","—","No","Sí"])});
+  [["Puntaje ponderado (0 a 100)","Calcúlelo con la herramienta web o la hoja de Excel de la Rúbrica 2.","Texto corto","—","Sí","No"],
+   ["Concepto propuesto","Según la regla de la rúbrica.","Opción única","Aprobado sin modificaciones; Aprobado con modificaciones; Rechazado","Sí","No"],
+   ["Prioridad para la revista","Según el aporte al campo o a la práctica educativa.","Opción única","Alta; Media; Baja","Sí","No"],
+   ["Declaración de conflicto de interés","","Casilla","Declaro que no tengo conflicto de interés con este manuscrito","Sí","No"]].forEach(x=>{n++;filas.push([String(n)].concat(x))});
+  b+=W.tabla(["Nº","Texto del ítem","Descripción (ayuda)","Tipo","Opciones","Obligatorio","Visible para autores"],filas,[600,2600,4300,1700,2280,1000,1200])});
+ b+=W.h2("4. Correspondencia con la recomendación nativa de OJS");
+ b+=W.tabla(["Concepto de la rúbrica","Recomendación en OJS"],[["Aprobado sin modificaciones","Aceptar este envío"],["Aprobado con modificaciones (ajustes menores)","Revisiones requeridas"],["Aprobado con modificaciones (ajustes mayores)","Reenviar para revisión"],["Rechazado","Rechazar el envío"]],[6840,6840]);
+ b+=W.txt("Los comentarios para los autores se escriben en el campo de OJS visible para autores y editor; la justificación del concepto y los comentarios confidenciales, en el campo visible solo para el editor.");
+ b+=PIE2();
+ bajar("Guia_formularios_OJS_PANORAMA.docx",docxOri(b,true))}
+
+/* ---- Rúbrica 2 en Excel (sin dependencias) ---- */
+function colL(n){let s="";n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+function celdaX(ref,c){
+ const s=c.s!=null?' s="'+c.s+'"':'';
+ if(c.f!=null)return '<c r="'+ref+'"'+s+'><f>'+W.esc(c.f)+'</f></c>';
+ if(typeof c.v==="number")return '<c r="'+ref+'"'+s+'><v>'+c.v+'</v></c>';
+ if(c.v==null||c.v==="")return '<c r="'+ref+'"'+s+'/>';
+ return '<c r="'+ref+'"'+s+' t="inlineStr"><is><t xml:space="preserve">'+W.esc(c.v)+'</t></is></c>'}
+function hojaXML(filas,cols,ex){
+ ex=ex||{};
+ let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
+ x+='<sheetViews><sheetView workbookViewId="0">'+(ex.freeze?'<pane ySplit="'+ex.freeze+'" topLeftCell="A'+(ex.freeze+1)+'" activePane="bottomLeft" state="frozen"/>':'')+'</sheetView></sheetViews>';
+ x+='<cols>'+cols.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+'</cols><sheetData>';
+ filas.forEach((f,ri)=>{if(!f)return;let cel="";f.forEach((c,ci)=>{if(c)cel+=celdaX(colL(ci)+(ri+1),c)});x+='<row r="'+(ri+1)+'">'+cel+'</row>'});
+ x+='</sheetData>';
+ if(ex.merges&&ex.merges.length)x+='<mergeCells count="'+ex.merges.length+'">'+ex.merges.map(m=>'<mergeCell ref="'+m+'"/>').join("")+'</mergeCells>';
+ if(ex.dv)x+='<dataValidations count="1"><dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="Valor no válido" error="Use 1, 2, 3, 4 o NA." sqref="'+ex.dv+'"><formula1>"1,2,3,4,NA"</formula1></dataValidation></dataValidations>';
+ return x+'<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup orientation="landscape"/></worksheet>'}
+const ESTILOS_X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.0"/></numFmts>'
++'<fonts count="4"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="14"/><color rgb="FF1F3A5F"/><name val="Arial"/></font></fonts>'
++'<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF2D5A8A"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCE4EE"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF2B3"/><bgColor indexed="64"/></patternFill></fill></fills>'
++'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFBFC5CC"/></left><right style="thin"><color rgb="FFBFC5CC"/></right><top style="thin"><color rgb="FFBFC5CC"/></top><bottom style="thin"><color rgb="FFBFC5CC"/></bottom><diagonal/></border></borders>'
++'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10">'
++'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
++'<xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center" horizontal="center"/></xf>'
++'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'
++'<xf numFmtId="0" fontId="1" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top" horizontal="center"/></xf>'
++'<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
++'<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'
++'<xf numFmtId="2" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>'
++'<xf numFmtId="164" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
++'<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'
++'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'
++'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+function hojaInstrucciones(){
+ const f=[];let r=0;const add=(v,s)=>{f[r++]=[{v,s}]};
+ add("Rúbrica 2 · Evaluación por pares · Revista PANORAMA",4);add(CREDITO,9);r++;
+ add("Cómo usar este libro",5);
+ add("1. Elija la hoja de la tipología del manuscrito: Empírico, Revisión, Reflexión o Sistematización.",9);
+ add("2. Diligencie solo las celdas amarillas. En la columna «Nivel», elija 1, 2, 3, 4 o NA en la lista desplegable.",9);
+ add("3. En la hoja Empírico, califique el tronco común de D3 y el módulo de su enfoque (A cuantitativo, B cualitativo; A, B y C en mixto). Marque NA en los módulos que no apliquen.",9);
+ add("4. Registre en «Observación» la evidencia y su ubicación en el manuscrito.",9);
+ add("5. El resumen de la derecha calcula el puntaje por dimensión, el total reescalado a 100, los criterios críticos y el concepto propuesto.",9);r++;
+ add("Escala",5);ESCALA.forEach(e=>add(e[0]+" "+e[1]+": "+e[2],9));r++;
+ add("Regla de concepto",5);CONCEPTOS.forEach(c=>add(c[0]+" → "+c[1],9));
+ add("Puntaje de cada dimensión = (promedio / 4) × peso. Los NA se excluyen. La regla es orientativa: si el criterio experto se aparta de ella, se justifica ante el editor.",9);
+ return hojaXML(f,[120])}
+function hojaTipo(t){
+ const est=estructuraDe(t),f=[],merges=[];
+ const set=(ri,ci,c)=>{f[ri]=f[ri]||[];f[ri][ci]=c};
+ set(0,0,{v:"Rúbrica 2 · Evaluación por pares · "+TIPOS[t],s:4});
+ set(1,0,{v:"Diligencie solo las celdas amarillas. Nivel: 1, 2, 3, 4 o NA (lista desplegable)."+(t==="empirico"?" En D3, califique el tronco común y el módulo de su enfoque; marque NA en los módulos que no apliquen.":""),s:5});merges.push("A2:H2");
+ set(2,0,{v:"Código OJS",s:5});set(2,1,{v:"",s:8});merges.push("B3:C3");set(2,4,{v:"Evaluador: ",s:5});set(2,5,{v:"",s:8});set(2,6,{v:"Fecha",s:5});set(2,7,{v:"",s:8});
+ ["Dimensión","Nº","Criterio","Crítico","Nivel 4 (lo esperado)","Alertas (niveles 1 a 2)","Nivel","Observación (evidencia y ubicación)","Valor"].forEach((v,i)=>set(4,i,{v,s:1}));
+ let r=5;
+ est.forEach(d=>{let g=null;d.items.forEach(it=>{
+  if(t==="empirico"&&d.id==="D3"&&it.g!==g){g=it.g;set(r,2,{v:g,s:5});r++}
+  const row=r+1;
+  [{v:d.id,s:2},{v:it.id,s:2},{v:it.t,s:2},{v:it.k?"★":"",s:2},{v:it.n4,s:2},{v:it.al,s:2},{v:"",s:3},{v:"",s:8},{f:'IF(ISNUMBER(G'+row+'),G'+row+',"")',s:6}].forEach((c,i)=>set(r,i,c));
+  r++})});
+ const last=r,A="$A$6:$A$"+last,B="$B$6:$B$"+last,D="$D$6:$D$"+last,G="$G$6:$G$"+last,I="$I$6:$I$"+last;
+ ["Código","Dimensión","Peso","Promedio","Puntaje","Peso efectivo"].forEach((v,i)=>set(4,10+i,{v,s:1}));
+ est.forEach((d,i)=>{const ri=5+i,row=ri+1;
+  set(ri,10,{v:d.id,s:2});set(ri,11,{v:d.t,s:2});set(ri,12,{v:d.w,s:2});
+  set(ri,13,{f:'IFERROR(AVERAGEIF('+A+',K'+row+','+I+'),"")',s:6});
+  set(ri,14,{f:'IF(N'+row+'="","",N'+row+'/4*M'+row+')',s:6});
+  set(ri,15,{f:'IF(N'+row+'="",0,M'+row+')',s:2})});
+ const fin=5+est.length,O="$O$6:$O$"+fin,P="$P$6:$P$"+fin,base=fin+1,rTot=base+1,rC1=base+2,rC2=base+3,rSC=base+4,rCon=base+5;
+ const res=[[rTot,"Puntaje ponderado total (0 a 100)",'IF(SUM('+P+')=0,0,SUM('+O+')/SUM('+P+')*100)'],
+  [rC1,"Criterios ★ en nivel 1",'COUNTIFS('+D+',"★",'+I+',1)'],
+  [rC2,"Criterios ★ en nivel 2",'COUNTIFS('+D+',"★",'+I+',2)'],
+  [rSC,"Criterios sin calificar",'COUNTA('+B+')-COUNTA('+G+')'],
+  [rCon,"Concepto propuesto",'IF(M'+rC1+'>0,"Rechazado",IF(M'+rSC+'>0,"Evaluación incompleta",IF(AND(M'+rTot+'>=90,M'+rC2+'=0),"Aprobado sin modificaciones",IF(M'+rTot+'>=60,"Aprobado con modificaciones","Rechazado"))))']];
+ res.forEach(([row,lab,fo])=>{set(row-1,11,{v:lab,s:5});set(row-1,12,{f:fo,s:7});set(row-1,13,{v:"",s:7});set(row-1,14,{v:"",s:7});set(row-1,15,{v:"",s:7});merges.push("M"+row+":P"+row)});
+ set(rCon,11,{v:"Regla orientativa: si el criterio experto se aparta de ella, se justifica ante el editor.",s:9});merges.push("L"+(rCon+1)+":P"+(rCon+1));
+ set(rCon+2,11,{v:CREDITO,s:9});merges.push("L"+(rCon+3)+":P"+(rCon+3));
+ return hojaXML(f,[9,6,30,7,48,38,8,38,7,2,8,40,9,10,10,10],{freeze:5,merges,dv:"G6:G"+last})}
+function excelR2(){
+ const hojas=[{n:"Instrucciones",x:hojaInstrucciones()},{n:"Empírico",x:hojaTipo("empirico")},{n:"Revisión",x:hojaTipo("revision")},{n:"Reflexión",x:hojaTipo("reflexion")},{n:"Sistematización",x:hojaTipo("sistematizacion")}];
+ const files=[
+  {name:"[Content_Types].xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+hojas.map((h,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join("")+'</Types>'},
+  {name:"_rels/.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+  {name:"xl/workbook.xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+hojas.map((h,i)=>'<sheet name="'+h.n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join("")+'</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'},
+  {name:"xl/_rels/workbook.xml.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+hojas.map((h,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join("")+'<Relationship Id="rId'+(hojas.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+  {name:"xl/styles.xml",data:ESTILOS_X}].concat(hojas.map((h,i)=>({name:"xl/worksheets/sheet"+(i+1)+".xml",data:h.x})));
+ bajar("Rubrica_2_Evaluacion_por_pares_PANORAMA.xlsx",new Blob([zip(files)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}))}
+
+document.getElementById("d-r1w").onclick=plantillaR1;
+document.getElementById("d-r2w").onclick=plantillaR2;
+document.getElementById("d-r2x").onclick=excelR2;
+document.getElementById("d-ojs").onclick=guiaOJS;
 sincronizar();renderR1();renderR2();aplicarRol();
 </script>
 </body>
