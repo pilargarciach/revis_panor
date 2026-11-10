@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rúbricas de evaluación editorial · Revista PANORAMA</title>
+<style>
+:root{--prim:#1f3a5f;--acento:#2d5a8a;--fondo:#f5f6f8;--borde:#d6dbe2;--texto:#1d2430;--ok:#1e7a46;--warn:#b26b00;--bad:#b3261e;--suave:#5b6675}
+body.rol-evaluador{--prim:#1d4a42;--acento:#2e7d6b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.45}
+header{background:var(--prim);color:#fff;padding:18px 24px 10px}
+header h1{margin:0;font-size:1.3rem}
+header p{margin:4px 0 0;opacity:.85;font-size:.9rem}
+.rol-badge{display:inline-block;margin-top:8px;background:rgba(255,255,255,.16);padding:3px 11px;border-radius:12px;font-size:.85rem}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:0 24px;background:var(--prim)}
+nav button{background:transparent;border:0;color:#cfd9e6;padding:10px 14px;font:inherit;font-size:.93rem;cursor:pointer;border-bottom:3px solid transparent}
+nav button.activo{color:#fff;border-bottom-color:#f2c94c}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.panel{display:none}.panel.activo{display:block}
+.tarjeta{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:16px 18px;margin-bottom:16px}
+h2{font-size:1.12rem;margin:0 0 10px;color:var(--prim)}
+h3{font-size:1rem;margin:0 0 6px;color:var(--acento)}
+h4.subgrupo{font-size:.88rem;margin:14px 0 2px;color:var(--suave);text-transform:uppercase;letter-spacing:.03em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 16px}
+label.campo{display:flex;flex-direction:column;font-size:.84rem;color:var(--suave);gap:4px}
+input[type=text],input[type=date],input[type=number],select,textarea{font:inherit;font-size:.92rem;padding:7px 9px;border:1px solid var(--borde);border-radius:6px;background:#fff;color:var(--texto)}
+textarea{width:100%;min-height:90px;resize:vertical}
+textarea.nota-in{min-height:52px;margin-top:6px;font-size:.85rem;background:#fffdf6}
+textarea.just{min-height:260px;font-size:.9rem}
+.item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:10px 0;border-top:1px solid #eceff3}
+.item .tit{font-weight:600}
+.item .id{color:var(--suave);font-weight:700;margin-right:6px}
+.item .det{font-size:.87rem;color:#3a4453;margin-top:3px}
+.item .alerta{font-size:.84rem;color:#8a3a33;margin-top:3px}
+.badge{display:inline-block;font-size:.7rem;padding:1px 7px;border-radius:10px;margin-left:6px;vertical-align:middle;font-weight:700}
+.b-E,.b-crit{background:#fde8e6;color:var(--bad)}.b-S{background:#fff3dc;color:var(--warn)}.b-I,.b-V{background:#e8eef6;color:#2d5a8a}
+.seg{display:flex;border:1px solid var(--borde);border-radius:6px;overflow:hidden;height:34px;align-self:start}
+.seg button{border:0;border-left:1px solid var(--borde);background:#fff;min-width:40px;padding:0 9px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--texto)}
+.seg button:first-child{border-left:0}
+.seg button.sel{background:var(--acento);color:#fff;font-weight:700}
+.seg button.sel[data-v="N"],.seg button.sel[data-v="1"]{background:var(--bad)}
+.seg button.sel[data-v="P"],.seg button.sel[data-v="2"]{background:var(--warn)}
+.seg button.sel[data-v="C"],.seg button.sel[data-v="4"]{background:var(--ok)}
+.resumen{position:sticky;top:0;z-index:5}
+.decision{border-radius:8px;padding:12px 14px;margin-bottom:10px;border:1px solid var(--borde)}
+.decision .dec-tit{font-weight:700;font-size:1.05rem}
+.decision .dec-det{font-size:.88rem;margin-top:3px}
+.decision.ok{background:#e6f4ec;border-color:#a9d6bb}.decision.warn{background:#fff4df;border-color:#f0cf8f}
+.decision.bad{background:#fde8e6;border-color:#f1b2ac}.decision.pend{background:#eef1f5}
+.tabla{width:100%;border-collapse:collapse;font-size:.86rem}
+.tabla th,.tabla td{border-bottom:1px solid #e3e7ec;padding:5px 6px;text-align:left}
+.tabla td:not(:first-child),.tabla th:not(:first-child){text-align:center;white-space:nowrap}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.btn{font:inherit;font-size:.88rem;padding:8px 13px;border-radius:6px;border:1px solid var(--acento);background:#fff;color:var(--acento);cursor:pointer}
+.btn.prim{background:var(--acento);color:#fff}
+.nota{font-size:.84rem;color:var(--suave)}
+.chk{display:flex;gap:8px;align-items:center;font-size:.9rem}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.rol{border:2px solid var(--borde);border-radius:10px;padding:18px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.rol h3{margin:0 0 6px;font-size:1.12rem}
+.rol.editor h3{color:#2d5a8a}.rol.evaluador h3{color:#2e7d6b}
+.rol.sel.editor{border-color:#2d5a8a;background:#eef3f9}.rol.sel.evaluador{border-color:#2e7d6b;background:#ecf6f3}
+.rol ul{margin:8px 0 0;padding-left:18px;font-size:.88rem;color:#3a4453}
+@media (max-width:700px){.item{grid-template-columns:1fr}.resumen{position:static}}
+@media print{nav,.acciones,header p{display:none}body{background:#fff}.panel{display:none!important}.panel.activo{display:block!important}.tarjeta{break-inside:avoid;border-color:#bbb}.resumen{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Rúbricas de evaluación editorial · Revista PANORAMA</h1>
+  <p>Preevaluación editorial y evaluación por pares doble ciego. Los datos se guardan solo en este navegador.</p>
+  <span class="rol-badge" id="rol-badge"></span>
+</header>
+<nav>
+  <button type="button" data-tab="p0" class="activo">Inicio · Rol</button>
+  <button type="button" data-tab="p1" data-rol="editor">Rúbrica 1 · Preevaluación editorial</button>
+  <button type="button" data-tab="p2" data-rol="evaluador">Rúbrica 2 · Evaluación por pares</button>
+  <button type="button" data-tab="p3">Instrucciones</button>
+</nav>
+<main>
+  <div class="acciones">
+    <button type="button" class="btn" id="b-guardar">Guardar evaluación (.json)</button>
+    <button type="button" class="btn" id="b-cargar">Cargar evaluación (.json)</button>
+    <input type="file" id="f-cargar" accept="application/json" hidden>
+    <button type="button" class="btn" id="b-nuevo">Nueva evaluación</button>
+  </div>
+
+  <!-- INICIO: ROL -->
+  <section class="panel activo" id="p0">
+    <div class="tarjeta">
+      <h2>Seleccione su rol</h2>
+      <p class="nota">Cada rol trabaja con su propia rúbrica y genera su propio informe en Word. Puede cambiar de rol en cualquier momento desde esta pestaña.</p>
+      <div class="roles">
+        <button type="button" class="rol editor" data-r="editor">
+          <h3>Editor</h3>
+          <div>Preevaluación editorial antes de asignar pares (Rúbrica 1).</div>
+          <ul>
+            <li>Pertinencia temática y alcance de la revista.</li>
+            <li>Tipología, condiciones de postulación, normas de presentación, ética y políticas.</li>
+            <li>Decisión: enviar a pares, devolver para ajustes o rechazar sin evaluación.</li>
+            <li>Informe de preevaluación en Word con la justificación de la decisión.</li>
+          </ul>
+        </button>
+        <button type="button" class="rol evaluador" data-r="evaluador">
+          <h3>Evaluador par</h3>
+          <div>Evaluación de la calidad científica y la coherencia metodológica (Rúbrica 2).</div>
+          <ul>
+            <li>Criterios por dimensión, con módulos según tipología y enfoque.</li>
+            <li>Puntaje ponderado, criterios críticos y concepto propuesto.</li>
+            <li>Informe para el editor (completo) e informe para los autores (sin concepto ni datos del evaluador), en Word.</li>
+          </ul>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÚBRICA 1: EDITOR -->
+  <section class="panel" id="p1">
+    <div class="tarjeta">
+      <h2>Datos del manuscrito</h2>
+      <div class="grid">
+        <label class="campo">Código OJS<input type="text" data-k="r1.meta.codigo"></label>
+        <label class="campo" style="grid-column:span 2">Título del manuscrito<input type="text" data-k="r1.meta.titulo"></label>
+        <label class="campo">Fecha de recepción<input type="date" data-k="r1.meta.fecha"></label>
+        <label class="campo">Editor responsable<input type="text" data-k="r1.meta.editor"></label>
+        <label class="campo">Tipología declarada
+          <select data-k="r1.meta.tipologia"><option value="">Seleccione</option><option>Investigación empírica</option><option>Revisión o sistematización de literatura</option><option>Reflexión</option><option>Sistematización de experiencias educativas</option></select></label>
+        <label class="campo">Subárea
+          <select data-k="r1.meta.subarea"><option value="">Seleccione</option><option>Educación virtual, a distancia o mediación tecnológica</option><option>Didáctica y pedagogía</option><option>Formación docente</option><option>Currículo y evaluación</option><option>Educación inclusiva</option><option>Políticas educativas</option><option>Gestión escolar e institucional</option><option>Primera infancia</option><option>Educación superior</option><option>Educación rural y comunitaria</option><option>Otra</option></select></label>
+        <label class="campo">Similitud Compilatio (%)<input type="number" min="0" max="100" step="0.1" data-k="r1.meta.similitud"></label>
+      </div>
+    </div>
+    <div class="resumen tarjeta" id="r1-resumen"></div>
+    <div id="r1-items"></div>
+    <div class="tarjeta">
+      <h2>Justificación de la decisión</h2>
+      <p class="nota">Se construye a partir de los criterios registrados y de las observaciones de cada criterio. Puede editarla antes de descargar el informe.</p>
+      <div class="acciones"><button type="button" class="btn" id="b-just1">Generar justificación a partir de los criterios</button></div>
+      <textarea class="just" data-k="r1.just" placeholder="Pulse «Generar justificación»."></textarea>
+    </div>
+    <div class="tarjeta">
+      <h2>Observaciones adicionales para el autor</h2>
+      <textarea data-k="r1.obs" placeholder="Opcional. Indicaciones complementarias, en tono pedagógico."></textarea>
+    </div>
+    <div class="acciones">
+      <button type="button" class="btn prim" id="b-word1">Descargar informe de preevaluación (Word)</button>
+      <button type="button" class="btn" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </section>
+
+  <!-- RÚBRICA 2: EVALUADOR -->
+  <section class="panel" id="p2">
+    <div class="tarjeta">
+      <h2>Datos de la evaluación</h2>
+      <div class="grid">
+        <label class="campo">Código OJS<input type="text" data-k="r2.meta.codigo"></label>
+        <label class="campo" style="grid-column:span 2">Título del manuscrito<input type="text" data-k="r2.meta.titulo"></label>
+        <label class="campo">Código del evaluador<input type="text" data-k="r2.meta.evaluador"></label>
+        <label class="campo">Fecha<input type="date" data-k="r2.meta.fecha"></label>
+        <label class="campo">Tipología
+          <select data-k="r2.meta.tipo"><option value="empirico">Investigación empírica</option><option value="revision">Revisión, metaanálisis o bibliometría</option><option value="reflexion">Reflexión</option><option value="sistematizacion">Sistematización de experiencias</option></select></label>
+        <label class="campo">Enfoque (solo empírico)
+          <select data-k="r2.meta.enfoque" id="sel-enfoque"><option value="cuant">Cuantitativo</option><option value="cual">Cualitativo</option><option value="mixto">Mixto</option></select></label>
+      </div>
+      <p class="chk"><input type="checkbox" id="coi" data-k="r2.meta.sinConflicto"><label for="coi">Declaro que no tengo conflicto de interés con este manuscrito.</label></p>
+      <p class="nota">Escala: 4 Sobresaliente · 3 Adecuado · 2 Requiere mejoras · 1 Insuficiente · NA No aplica. Un criterio ★ en 1 implica rechazo; un ★ en 2 impide el concepto «sin modificaciones».</p>
+    </div>
+    <div class="resumen tarjeta" id="r2-resumen"></div>
+    <div id="r2-items"></div>
+    <div class="tarjeta">
+      <h2>Justificación del concepto (para el editor)</h2>
+      <p class="nota">Se construye a partir de los criterios críticos, las dimensiones con promedio bajo, el puntaje y sus observaciones por criterio. Puede editarla antes de descargar.</p>
+      <div class="acciones"><button type="button" class="btn" id="b-just2">Generar justificación a partir de los criterios</button></div>
+      <textarea class="just" data-k="r2.just" placeholder="Pulse «Generar justificación»."></textarea>
+    </div>
+    <div class="tarjeta">
+      <h2>Comentarios para los autores</h2>
+      <label class="campo">Resumen del estudio (3 a 5 frases: objetivo, diseño, hallazgos y aportes)<textarea data-k="r2.com.resumen"></textarea></label><br>
+      <label class="campo">Comentarios mayores (si lo deja vacío, el informe para autores los construye a partir de los criterios en niveles 1 y 2)<textarea data-k="r2.com.mayores" style="min-height:140px"></textarea></label><br>
+      <label class="campo">Comentarios menores (si lo deja vacío, se usan las observaciones de los criterios en nivel 3)<textarea data-k="r2.com.menores"></textarea></label>
+      <p class="nota">No indique el concepto en los comentarios para los autores.</p>
+    </div>
+    <div class="tarjeta">
+      <h2>Comentarios confidenciales para el editor</h2>
+      <div class="grid"><label class="campo">Prioridad para la revista
+        <select data-k="r2.com.prioridad"><option value="">Seleccione</option><option>Alta</option><option>Media</option><option>Baja</option></select></label></div><br>
+      <textarea data-k="r2.com.confidencial" placeholder="Sospechas sin evidencia directa, necesidad de revisión estadística especializada, otros."></textarea>
+    </div>
+    <div class="acciones">
+      <button type="button" class="btn prim" id="b-word2e">Descargar informe para el editor (Word)</button>
+      <button type="button" class="btn prim" id="b-word2a">Descargar informe para los autores (Word)</button>
+      <button type="button" class="btn" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </section>
+
+  <!-- INSTRUCCIONES -->
+  <section class="panel" id="p3">
+    <div class="tarjeta">
+      <h2>Flujo editorial</h2>
+      <p><b>Editor (Rúbrica 1).</b> Se aplica antes de asignar pares. Un criterio eliminatorio (E) marcado como N lleva a rechazo sin evaluación. Un subsanable (S) marcado como P o N lleva a devolución para ajustes. Si todo cumple, el manuscrito se envía a dos evaluadores.</p>
+      <p><b>Evaluador (Rúbrica 2).</b> El puntaje de cada dimensión es el promedio de sus criterios dividido entre 4 y multiplicado por su peso. Los NA se excluyen. Si una dimensión queda sin calificar, el total se reescala a 100.</p>
+      <table class="tabla"><thead><tr><th>Condición</th><th>Concepto</th></tr></thead><tbody>
+        <tr><td>90 o más y todos los ★ con 3 o más</td><td>Aprobado sin modificaciones</td></tr>
+        <tr><td>60 a 89, o 90 o más con algún ★ en 2; ningún ★ en 1</td><td>Aprobado con modificaciones</td></tr>
+        <tr><td>Menos de 60, o cualquier ★ en 1</td><td>Rechazado</td></tr></tbody></table>
+      <p><b>Justificación.</b> Registre en la observación de cada criterio la evidencia (sección, tabla, párrafo). La justificación combina el motivo previsto para cada criterio con su observación. Si no hay observación, usa la descripción de la deficiencia típica del criterio.</p>
+      <p><b>Doble ciego.</b> El informe para los autores no incluye el concepto, el puntaje ni el código del evaluador.</p>
+      <p class="nota">Fuentes: Directrices para autores y enfoque de PANORAMA; Política II-POL-002; Creswell y Creswell (2023); Gastel y Day (2022); Sedaghat et al. (2024); Lim y Koay (2024).</p>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const LS="panorama-rubricas-v2";
+const CAR={E:"Eliminatorio",S:"Subsanable",I:"Informativo",V:"Valoración editorial"};
+const REG={C:"Cumple",P:"Cumple parcialmente",N:"No cumple",NA:"No aplica"};
+
+/* ================= RÚBRICA 1 ================= */
+const R1=[
+{s:"A. Pertinencia temática y alcance",items:[
+ {id:"A1",t:"Pertenencia al campo de la educación",c:"E",q:"El objeto de estudio es un problema de enseñanza, aprendizaje o de los procesos educativos (área 11 Educación, subárea 11A de Minciencias).",m:"El manuscrito no aborda un problema de enseñanza, aprendizaje o de los procesos educativos, por lo que se ubica fuera del enfoque y alcance de la revista (área 11 Educación, subárea 11A)."},
+ {id:"A2",t:"Subárea identificada",c:"I",q:"Educación virtual, a distancia o mediación tecnológica (interés preferente); didáctica y pedagogía; formación docente; currículo y evaluación; educación inclusiva; políticas educativas; gestión escolar e institucional; primera infancia; educación superior; educación rural y comunitaria.",m:"No es posible ubicar el manuscrito en una subárea del campo educativo que cubre la revista."},
+ {id:"A3",t:"Naturaleza científica",c:"E",q:"Es producto de investigación, revisión, reflexión argumentada o sistematización rigurosa; no es informe técnico, trabajo de curso, opinión sin sustento ni reseña.",m:"El texto no corresponde a un producto de investigación, revisión, reflexión argumentada o sistematización rigurosa, sino a un tipo de documento que la revista no publica."},
+ {id:"A4",t:"Interés para la audiencia",c:"V",q:"Aporta al diálogo académico y es útil para investigadores, docentes, diseñadores instruccionales, gestores o decisores de política.",m:"El aporte al diálogo académico y su utilidad para la audiencia de la revista no se evidencian con suficiencia."}]},
+{s:"B. Tipología documental",items:[
+ {id:"B1",t:"Tipología admitida",c:"E",q:"Investigación empírica, revisión o sistematización de literatura, reflexión o sistematización de experiencias educativas.",m:"El documento no corresponde a ninguna de las cuatro tipologías que recibe la revista."},
+ {id:"B2",t:"Extensión",c:"S",q:"Máximo 8.000 palabras sin referencias (empírico, revisión, reflexión); 7.000 para sistematización de experiencias.",m:"La extensión supera el máximo permitido para la tipología (8.000 palabras sin referencias; 7.000 en sistematización de experiencias)."},
+ {id:"B3",t:"Estructura según la tipología",c:"S",q:"Empírico: IMRD; el método explicita alcance, enfoque y diseño, con participantes, instrumentos o técnicas, estrategias de análisis y consideraciones éticas. Revisión: título con el tipo de revisión y protocolo declarado (PRISMA, PRISMA-ScR). Reflexión: problema, tesis y estructura argumentativa en la introducción; conclusión con perspectivas. Sistematización: introducción; descripción y reconstrucción; método (eje, preguntas orientadoras, fuentes, técnicas y criterios éticos); análisis crítico; conclusión y proyección.",m:"La estructura no corresponde a la exigida en las directrices para la tipología declarada."}]},
+{s:"C. Condiciones de postulación e integridad",items:[
+ {id:"C1",t:"Originalidad y exclusividad",c:"E",q:"Declaración de que el texto es inédito y no está en evaluación simultánea en otra revista.",m:"No consta que el manuscrito sea inédito ni que no se encuentre en evaluación simultánea en otra revista."},
+ {id:"C2",t:"Similitud (Compilatio)",c:"E",q:"Revisión cualitativa del informe: son eliminatorios el texto ajeno sin atribución, la publicación duplicada y la reutilización sustancial de textos propios ya publicados. Las coincidencias en citas, referencias y frases metodológicas estándar no penalizan.",m:"El informe de similitud evidencia coincidencias sin atribución, publicación duplicada o reutilización sustancial de textos ya publicados, lo que contraviene la política de originalidad de la revista."},
+ {id:"C3",t:"ORCID",c:"S",q:"Todos los autores tienen ORCID activo registrado en el OJS.",m:"No todos los autores registran un ORCID activo en el OJS, requisito obligatorio para la postulación."},
+ {id:"C4",t:"Anonimización",c:"S",q:"Sin nombres, filiaciones, agradecimientos identificables ni autocitas reveladoras; propiedades del archivo Word limpias.",m:"El manuscrito contiene información que permite identificar la autoría, lo que impide la evaluación bajo la modalidad doble ciego."},
+ {id:"C5",t:"Formato de información de autores",c:"S",q:"Diligenciado con datos completos de todos los autores, incluido el ORCID.",m:"El formato de información de autores está incompleto o no se cargó."},
+ {id:"C6",t:"Archivos",c:"S",q:"Dos archivos independientes (manuscrito en Word y formato de autores) en los campos correspondientes del OJS.",m:"Los archivos no se cargaron de forma independiente en los campos correspondientes del OJS o el manuscrito no está en formato Word."}]},
+{s:"D. Normas de presentación",items:[
+ {id:"D1",t:"Título",c:"S",q:"En español, inglés y portugués; máximo 15 palabras en cada idioma; versiones equivalentes.",m:"El título no se presenta en español, inglés y portugués, supera las 15 palabras o sus versiones no son equivalentes."},
+ {id:"D2",t:"Resumen",c:"S",q:"En los tres idiomas; máximo 300 palabras; incluye objetivo, método, resultados destacados y punto central de la discusión.",m:"El resumen no se presenta en los tres idiomas, supera las 300 palabras o no incluye objetivo, método, resultados destacados y punto central de la discusión."},
+ {id:"D3",t:"Palabras clave",c:"S",q:"Entre 3 y 5, en los tres idiomas, tomadas del Tesauro de la UNESCO.",m:"Las palabras clave no cumplen el número (3 a 5), la presentación en tres idiomas o la correspondencia con el Tesauro de la UNESCO."},
+ {id:"D4",t:"Tipografía",c:"S",q:"Times New Roman 12 o Arial 11.",m:"La tipografía no corresponde a Times New Roman 12 o Arial 11."},
+ {id:"D5",t:"Interlineado y sangría",c:"S",q:"Sangría de primera línea; interlineado 1,5 en el artículo empírico y doble en revisión, reflexión y sistematización.",m:"El interlineado o la sangría no corresponden a lo exigido para la tipología."},
+ {id:"D6",t:"Niveles de titulación",c:"S",q:"Siguen APA 7.",m:"Los niveles de titulación no siguen las normas APA (7.ª ed.)."},
+ {id:"D7",t:"Tablas y figuras",c:"S",q:"APA 7: numeradas, con título, con nota cuando aplica y citadas en el texto.",m:"Las tablas o figuras no siguen las normas APA (7.ª ed.)."},
+ {id:"D8",t:"Citas y referencias",c:"S",q:"APA 7; correspondencia completa entre citas y lista; DOI cuando existe.",m:"Las citas y referencias no siguen las normas APA (7.ª ed.) o no hay correspondencia completa entre las citas y la lista de referencias."},
+ {id:"D9",t:"Número de referencias",c:"S",q:"Mínimo 30 en artículos de investigación.",m:"El número de referencias es inferior al mínimo de 30 exigido para artículos de investigación."}]},
+{s:"E. Ética y políticas",items:[
+ {id:"E1",t:"Estudios con personas",c:"S",q:"Aval de comité de ética o justificación de por qué no aplica; consentimiento informado, y asentimiento más consentimiento de acudientes cuando hay menores. Eliminatorio si hay indicios de vulneración de derechos.",m:"No se declaran el aval ético ni el consentimiento informado (o el asentimiento y el consentimiento de los acudientes, en el caso de menores) del estudio con personas."},
+ {id:"E2",t:"Licencia y acceso abierto",c:"S",q:"Aceptación de CC BY-NC-ND 4.0, acceso abierto sin APC y cesión del derecho de primera publicación.",m:"No consta la aceptación de la licencia CC BY-NC-ND 4.0 ni de las condiciones de acceso abierto de la revista."}]}
+];
+
+/* ================= RÚBRICA 2 ================= */
+const D1={id:"D1",t:"D1. Título, resumen y palabras clave",w:10,items:[
+ {id:"1.1",t:"Título",n4:"Refleja con precisión el objeto, la población o el contexto y, cuando aplica, el enfoque o el tipo de estudio; es breve y sin jerga.",al:"El título es vago o general, no corresponde al contenido o promete más de lo que se aborda."},
+ {id:"1.2",t:"Contenido del resumen",n4:"Incluye objetivo, método (enfoque, diseño, participantes, técnicas y análisis), resultados destacados y punto central de la discusión.",al:"El resumen omite el método o los resultados, o funciona como una introducción ampliada."},
+ {id:"1.3",t:"Consistencia del resumen",n4:"Las cifras y afirmaciones coinciden con el cuerpo del texto.",al:"El resumen contiene información ausente en el artículo o contradictoria con los resultados."},
+ {id:"1.4",t:"Palabras clave",n4:"Cubren tema, contexto y enfoque, y son útiles para la búsqueda.",al:"Las palabras clave repiten el título o son genéricas."}]};
+const D2={id:"D2",t:"D2. Introducción y planteamiento del problema",w:15,items:[
+ {id:"2.1",t:"Problema de conocimiento",n4:"Está enunciado con claridad, con evidencia de su relevancia educativa (datos, normativa o literatura).",al:"Se describe un tema y no un problema de conocimiento, o no se justifica su relevancia."},
+ {id:"2.2",t:"Literatura",n4:"Es actual y pertinente, y se sintetiza por líneas de trabajo.",al:"La literatura se presenta como un catálogo de autores o se apoya en fuentes desactualizadas o no arbitradas."},
+ {id:"2.3",t:"Vacío",n4:"Se identifica de forma explícita y se indica cómo lo aborda el estudio.",al:"No se identifica un vacío o se afirma sin sustento."},
+ {id:"2.4",t:"Soporte teórico y conceptual",n4:"La teoría está identificada, los constructos definidos y su relación con las preguntas y el análisis es explícita.",al:"La teoría cumple una función decorativa y no se conecta con el estudio."},
+ {id:"2.5",t:"Objetivo y preguntas o hipótesis",k:true,n4:"Son explícitos y están formulados según el enfoque: relaciones entre variables e hipótesis derivadas de la teoría (cuantitativo); fenómeno central y preguntas abiertas de tipo qué o cómo (cualitativo); preguntas cuantitativas, cualitativas y de integración (mixto). En reflexión, tesis; en revisión, pregunta de revisión.",al:"El objetivo es ambiguo, las preguntas no corresponden al enfoque o se plantean hipótesis en un estudio cualitativo."},
+ {id:"2.6",t:"Contribución anunciada",n4:"Se anticipan el aporte teórico y el aporte práctico.",al:"No se indica qué agrega el estudio al campo."}]};
+const TRONCO=[
+ {id:"3.1",t:"Enfoque declarado",k:true,n4:"El enfoque (cuantitativo, cualitativo o mixto) y, si aplica, el paradigma son coherentes con el objetivo y las preguntas.",al:"El enfoque no corresponde al objetivo; por ejemplo, se busca comprender significados con una encuesta cerrada."},
+ {id:"3.2",t:"Diseño declarado frente a diseño aplicado",k:true,n4:"El diseño se nombra, se justifica y se ejecuta tal como se declara.",al:"El diseño declarado no corresponde al ejecutado: caso sin delimitar, «experimental» sin asignación aleatoria o «mixto» sin integración."},
+ {id:"3.3",t:"Alcance",n4:"El alcance (exploratorio, descriptivo, correlacional o explicativo) es coherente con el diseño y el análisis.",al:"Se formulan afirmaciones causales a partir de un diseño transversal o correlacional."},
+ {id:"3.4",t:"Participantes o muestra",n4:"Se justifican la población, los criterios de inclusión y exclusión, el procedimiento de selección y el tamaño según el enfoque.",al:"La selección no se describe o la muestra no permite responder la pregunta."},
+ {id:"3.5",t:"Técnicas e instrumentos",n4:"Son coherentes con el objetivo; se informan origen, adaptación, validación o pilotaje y protocolos, con ejemplos de ítems o preguntas.",al:"El instrumento es ad hoc, sin validación, o no está alineado con los constructos."},
+ {id:"3.6",t:"Procedimiento",n4:"Se informa quién, cuándo, dónde y cómo se recolectaron los datos, con detalle replicable o rastreable.",al:"No es posible saber cómo se obtuvieron los datos."},
+ {id:"3.7",t:"Plan de análisis",k:true,n4:"Es coherente con las preguntas, el tipo de datos y el diseño, con técnicas y software especificados.",al:"El análisis se describe de forma genérica o es inadecuado para los datos."}].map(x=>({...x,g:"Tronco común"}));
+const MODA=[
+ {id:"A1",t:"Operacionalización",n4:"Las variables están definidas, con nivel de medición y escalas explícitos.",al:"Las variables están mal definidas o su nivel de medición es inadecuado."},
+ {id:"A2",t:"Validez y confiabilidad",n4:"Se reportan para la muestra del estudio: alfa o confiabilidad compuesta de al menos .70, evidencia de validez de constructo y de contenido, y prueba piloto.",al:"Solo se cita la confiabilidad reportada por otros autores."},
+ {id:"A3",t:"Tamaño y tipo de muestra",n4:"El tamaño se justifica (análisis de potencia u otro criterio) y se discuten las implicaciones del muestreo para la generalización.",al:"Se generaliza a la población desde una muestra por conveniencia."},
+ {id:"A4",t:"Pruebas estadísticas",n4:"Son adecuadas al número de variables y a su nivel de medición, y se verifican los supuestos.",al:"La prueba se eligió sin justificación y los supuestos no se verificaron."},
+ {id:"A5",t:"Reporte",n4:"Además del valor p, se informan el tamaño del efecto y los intervalos de confianza, y el manejo de datos faltantes, atípicos y respuestas en línea recta.",al:"Solo se informa si el resultado es significativo o no."},
+ {id:"A6",t:"Amenazas a la validez",n4:"Se controlan las amenazas a la validez interna y externa; en encuestas transversales, se mitiga y evalúa el sesgo de método común.",al:"No se reconoce ningún sesgo."},
+ {id:"A7",t:"SEM o PLS-SEM (si aplica)",n4:"Modelo de medida: cargas de al menos .70, AVE de al menos .50, confiabilidad compuesta y HTMT menor de .85 (o .90). Modelo estructural: VIF, coeficientes, R², f², Q² o PLSpredict.",al:"Se reporta solo el modelo estructural."},
+ {id:"A8",t:"Experimentos y cuasiexperimentos (si aplica)",n4:"Se describen los grupos, la asignación, la verificación de la manipulación, el control de la difusión y, si aplica, el cegamiento.",al:"Los grupos no son equivalentes y no se controlan covariables."}].map(x=>({...x,g:"Módulo A · Cuantitativo"}));
+const MODB=[
+ {id:"B1",t:"Diseño específico",n4:"El diseño (descriptivo, narrativo, fenomenológico, teoría fundamentada, etnográfico o estudio de caso) se aplica con sus procedimientos propios.",al:"El diseño es solo nominal; por ejemplo, una «teoría fundamentada» que no genera teoría."},
+ {id:"B2",t:"Selección de participantes",n4:"El muestreo intencional está justificado, con criterios de selección, escenario, acceso y criterio de suficiencia (saturación u otro).",al:"El número de participantes no se justifica respecto del diseño."},
+ {id:"B3",t:"Protocolos",n4:"Las guías de entrevista, observación o análisis documental están descritas y alineadas con las subpreguntas.",al:"No se sabe qué se preguntó u observó."},
+ {id:"B4",t:"Reflexividad",n4:"Se explicitan el rol del investigador, su relación con los participantes y el escenario, y su posible influencia en la interpretación.",al:"El investigador está ausente del texto o estudia su propio entorno sin reconocerlo."},
+ {id:"B5",t:"Proceso analítico",n4:"Es transparente: transcripción, codificación (emergente o predefinida, con libro de códigos), categorías, temas y software.",al:"Las categorías aparecen sin rastro de su construcción."},
+ {id:"B6",t:"Credibilidad",n4:"Se aplican varias estrategias: triangulación, verificación con participantes, descripción densa, casos discrepantes, revisión por pares o auditoría, y acuerdo entre codificadores si aplica.",al:"No se aplica ninguna estrategia de validación."},
+ {id:"B7",t:"Transferibilidad",n4:"Se argumenta la transferibilidad sin pretender generalización estadística.",al:"Se presentan porcentajes de opiniones como si fueran generalizables."}].map(x=>({...x,g:"Módulo B · Cualitativo"}));
+const MODC=[
+ {id:"C1",t:"Justificación de los métodos mixtos",n4:"Se explica qué aporta la integración que no daría un solo enfoque.",al:"El uso de métodos mixtos no se justifica más allá de obtener más información."},
+ {id:"C2",t:"Diseño mixto",n4:"El diseño (convergente, explicativo secuencial, exploratorio secuencial o complejo) se identifica, con diagrama y secuencia coherente.",al:"El diseño no se nombra o la secuencia contradice lo declarado."},
+ {id:"C3",t:"Pregunta de integración",n4:"Es explícita e indica la intención (comparar, explicar o construir) y el procedimiento.",al:"No hay pregunta de integración."},
+ {id:"C4",t:"Procedimiento de integración",n4:"La fusión, conexión o incrustación se describe y aplica, con una visualización conjunta (joint display).",al:"Se presentan dos estudios yuxtapuestos sin integración."},
+ {id:"C5",t:"Metainferencias",n4:"Se formulan de manera explícita y se analizan convergencias y divergencias.",al:"No se discuten las divergencias entre componentes."},
+ {id:"C6",t:"Relación entre muestras",n4:"Es coherente con el diseño: submuestra en el explicativo; muestras distintas de la misma población en el exploratorio.",al:"Las muestras no guardan relación o se repiten participantes en el exploratorio."}].map(x=>({...x,g:"Módulo C · Integración mixta"}));
+const D4={id:"D4",t:"D4. Resultados",w:15,items:[
+ {id:"4.1",t:"Correspondencia con los objetivos",k:true,n4:"Se responde cada objetivo, pregunta o hipótesis, en un orden coherente con el método.",al:"Hay objetivos sin resultados o resultados sin objetivo."},
+ {id:"4.2",t:"Correspondencia con el plan de análisis",n4:"Aparecen los análisis declarados y no se agregan otros sin justificación.",al:"Se reportan análisis no anunciados o faltan análisis anunciados."},
+ {id:"4.3",t:"Transparencia",n4:"Estadísticos completos (cuantitativo); fragmentos representativos y diversidad de voces (cualitativo); resultados integrados (mixto).",al:"Solo se presentan porcentajes o citas aisladas sin análisis."},
+ {id:"4.4",t:"Tablas y figuras",n4:"Son necesarias, autoexplicativas, siguen APA y no duplican el texto.",al:"La misma información aparece en el texto y en tablas, o las figuras son decorativas."},
+ {id:"4.5",t:"Separación de resultado e interpretación",n4:"La interpretación se reserva para la discusión.",al:"Se mezclan los hallazgos con opiniones de los autores."}]};
+const D5={id:"D5",t:"D5. Discusión",w:15,items:[
+ {id:"5.1",t:"Interpretación en diálogo con la literatura",n4:"Se interpretan los resultados frente a la literatura vigente y se explican coincidencias y contrastes.",al:"Se repiten los resultados o se citan autores sin contrastarlos."},
+ {id:"5.2",t:"Hallazgos inesperados",n4:"Las hipótesis no soportadas y los resultados inesperados se explican con argumentos teóricos o del contexto.",al:"Los hallazgos inesperados se omiten o se atribuyen solo a la muestra."},
+ {id:"5.3",t:"Aporte teórico",n4:"Se indica qué confirma, matiza o amplía el estudio respecto del marco teórico.",al:"La discusión no regresa a la teoría."},
+ {id:"5.4",t:"Implicaciones prácticas",n4:"Se derivan de los hallazgos y son factibles para docentes, diseñadores, gestores o la política educativa.",al:"Las recomendaciones son genéricas y no se desprenden de los datos."},
+ {id:"5.5",t:"Fortalezas y limitaciones",n4:"Se reconocen y se analiza el efecto de las limitaciones en las conclusiones.",al:"Las limitaciones se omiten o se reducen al tamaño de la muestra."},
+ {id:"5.6",t:"Prospectiva",n4:"Se proponen líneas futuras concretas que hacen avanzar el tema.",al:"Solo se recomienda «más investigación»."}]};
+const D6={id:"D6",t:"D6. Conclusiones",w:5,items:[
+ {id:"6.1",t:"Sustento",k:true,n4:"Las conclusiones se derivan de los resultados, responden al objetivo y no extrapolan más allá de lo que permiten el diseño y la muestra.",al:"Hay conclusiones no sustentadas en los resultados o generalizaciones indebidas."},
+ {id:"6.2",t:"Síntesis del aporte",n4:"Se presenta el aporte y su relevancia sin introducir datos nuevos.",al:"Se introduce información nueva o se repite el resumen."}]};
+const D7={id:"D7",t:"D7. Escritura, estructura y referencias",w:10,items:[
+ {id:"7.1",t:"Estructura y coherencia",n4:"Las secciones se encadenan: preguntas, método, resultados, discusión y conclusiones.",al:"Las secciones están desconectadas o hay contenido fuera de lugar."},
+ {id:"7.2",t:"Claridad",n4:"La escritura es precisa y concisa, con terminología consistente y registro académico.",al:"Hay ambigüedad, verborrea o sinónimos que cambian el sentido de los constructos."},
+ {id:"7.3",t:"Términos y siglas",n4:"Los términos se definen y las siglas se explican en la primera mención.",al:"Se usa jerga sin definir."},
+ {id:"7.4",t:"Referencias",n4:"Son pertinentes, actuales e incluyen las obras fundamentales, con predominio de fuentes arbitradas y formato APA 7.",al:"Las referencias están desactualizadas, hay autocitación excesiva o inconsistencias entre citas y lista."}]};
+const D8={id:"D8",t:"D8. Ética e integridad",w:5,items:[
+ {id:"8.1",t:"Protección de participantes",k:true,n4:"Se informan el aval ético, el consentimiento y asentimiento cuando aplica, la anonimización y el manejo seguro de los datos.",al:"Participan menores sin consentimiento de los acudientes o se exponen datos identificables."},
+ {id:"8.2",t:"Integridad",n4:"Las ideas se atribuyen correctamente y no hay indicios de manipulación, fragmentación o duplicación.",al:"Los datos no cuadran entre tablas o el estudio parece fragmentado."}]};
+const NOEMP={
+ revision:{d3t:"D3. Rigor del protocolo de revisión",d45t:"D4 + D5. Síntesis y análisis de la evidencia",
+  d3:[{id:"V1",t:"Pregunta y protocolo",k:true,n4:"La pregunta está formulada (PICO, PCC u otra) y el protocolo está declarado (PRISMA 2020, PRISMA-ScR), con registro si existe.",al:"No hay protocolo, o se nombra pero no se sigue."},
+      {id:"V2",t:"Búsqueda reproducible",n4:"Se informan bases de datos, fechas y ecuaciones de búsqueda completas.",al:"La búsqueda no es replicable."},
+      {id:"V3",t:"Criterios de selección",n4:"Los criterios de inclusión y exclusión son explícitos y justificados, con diagrama de flujo.",al:"La selección es arbitraria o no tiene diagrama de flujo."},
+      {id:"V4",t:"Extracción y calidad",n4:"Se describe la extracción de datos y, en revisiones sistemáticas, la evaluación de calidad o sesgo.",al:"No se evalúa la calidad en una revisión sistemática."},
+      {id:"V5",t:"Bibliometría o metaanálisis (si aplica)",n4:"Se informan base, indicadores y software (bibliometría), o modelo, heterogeneidad y sesgo de publicación (metaanálisis).",al:"Los indicadores no se interpretan o no se evalúa la heterogeneidad."}],
+  d45:[{id:"V6",t:"Síntesis integradora",n4:"Integra hallazgos por temas o dimensiones y no cataloga estudios uno a uno.",al:"La revisión es una lista de resúmenes de estudios."},
+       {id:"V7",t:"Presentación según la guía",n4:"Presenta tablas de características, diagrama y síntesis conforme a la guía declarada.",al:"Los resultados no tienen una estructura reconocible."},
+       {id:"V8",t:"Vacíos y agenda",n4:"Identifica vacíos y propone una agenda de investigación.",al:"No identifica vacíos."},
+       {id:"V9",t:"Limitaciones de la revisión",n4:"Reconoce límites de la búsqueda, idiomas, bases y sesgos.",al:"No reconoce limitaciones."}]},
+ reflexion:{d3t:"D3. Planteamiento argumentativo",d45t:"D4 + D5. Desarrollo argumentativo",
+  d3:[{id:"F1",t:"Tesis explícita",k:true,n4:"La tesis se enuncia con claridad en la introducción.",al:"No hay una tesis identificable."},
+      {id:"F2",t:"Estructura argumentativa",n4:"La estructura se anuncia y se respeta en el desarrollo.",al:"El desarrollo no sigue la estructura anunciada."},
+      {id:"F3",t:"Posición teórica",n4:"El marco teórico desde el que se argumenta es explícito y pertinente.",al:"La posición teórica es difusa."}],
+  d45:[{id:"F4",t:"Sustento de los argumentos",n4:"Los argumentos se sustentan en literatura pertinente y actual.",al:"Hay afirmaciones sin respaldo."},
+       {id:"F5",t:"Contraargumentos",n4:"Se consideran y discuten posiciones contrarias.",al:"Se ignoran las posiciones alternativas."},
+       {id:"F6",t:"Coherencia lógica",n4:"La cadena argumentativa no tiene saltos ni contradicciones.",al:"Hay saltos lógicos o contradicciones."},
+       {id:"F7",t:"Aporte original",n4:"Aporta una perspectiva nueva al campo educativo.",al:"Repite lo ya conocido."}]},
+ sistematizacion:{d3t:"D3. Rigor de la sistematización",d45t:"D4 + D5. Reconstrucción, análisis e interpretación",
+  d3:[{id:"S1",t:"Eje y preguntas orientadoras",k:true,n4:"El eje de sistematización y las preguntas orientadoras son explícitos.",al:"No hay un eje definido."},
+      {id:"S2",t:"Fuentes y técnicas de análisis",n4:"Se describen las fuentes y las técnicas de análisis.",al:"No se describen las fuentes o las técnicas."},
+      {id:"S3",t:"Criterios éticos",n4:"Se declaran los criterios éticos del proceso.",al:"No se declaran criterios éticos."},
+      {id:"S4",t:"Sistematización como producción de conocimiento",n4:"El enfoque metodológico de la sistematización es explícito.",al:"Es un relato de experiencia sin método."}],
+  d45:[{id:"S5",t:"Reconstrucción de la experiencia",n4:"La reconstrucción es fiel y ordenada.",al:"La reconstrucción es incompleta o confusa."},
+       {id:"S6",t:"Análisis crítico e interpretación",n4:"La interpretación está teorizada y va más allá del relato.",al:"Hay descripción sin análisis."},
+       {id:"S7",t:"Voces de los participantes",n4:"Se incluyen las perspectivas de los actores.",al:"Solo aparece la voz del autor."},
+       {id:"S8",t:"Lecciones y proyección",n4:"Las lecciones transferibles y la proyección son explícitas.",al:"El cierre no presenta aprendizajes."}]}
+};
+function estructura(){
+ const t=S.r2.meta.tipo||"empirico",e=S.r2.meta.enfoque||"cuant";
+ if(t==="empirico"){
+  let d3=TRONCO.slice();
+  if(e==="cuant")d3=d3.concat(MODA);else if(e==="cual")d3=d3.concat(MODB);else d3=d3.concat(MODA,MODB,MODC);
+  return [D1,D2,{id:"D3",t:"D3. Coherencia metodológica",w:25,items:d3},D4,D5,D6,D7,D8];
+ }
+ const n=NOEMP[t];
+ return [D1,D2,{id:"D3",t:n.d3t,w:25,items:n.d3},{id:"D45",t:n.d45t,w:30,items:n.d45},D6,D7,D8];
+}
+
+/* ================= ESTADO ================= */
+function hoy(){return new Date().toISOString().slice(0,10)}
+function nuevoEstado(){return {rol:null,r1:{meta:{fecha:hoy()},resp:{},notas:{},obs:"",just:""},r2:{meta:{tipo:"empirico",enfoque:"cuant",fecha:hoy()},resp:{},notas:{},com:{},just:""}}}
+function normalizar(s){const b=nuevoEstado();s.r1=Object.assign(b.r1,s.r1||{});s.r2=Object.assign(b.r2,s.r2||{});s.r1.notas=s.r1.notas||{};s.r2.notas=s.r2.notas||{};s.r2.com=s.r2.com||{};return s}
+function cargarLS(){try{const t=localStorage.getItem(LS);return t?normalizar(JSON.parse(t)):null}catch(e){return null}}
+function guardar(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+let S=cargarLS()||nuevoEstado();
+function getK(p){return p.split(".").reduce((o,k)=>o==null?undefined:o[k],S)}
+function setK(p,v){const ks=p.split(".");let o=S;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null)o[ks[i]]={};o=o[ks[i]]}o[ks[ks.length-1]]=v}
+
+/* ================= UTILIDADES ================= */
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function fmt(n,d){return n.toFixed(d).replace(".",",")}
+function punto(s){s=(s||"").trim();return s&&!/[.!?]$/.test(s)?s+".":s}
+function cod(){return (S.r1.meta.codigo||S.r2.meta.codigo||"manuscrito").replace(/[^\w-]+/g,"_")}
+function bajar(nombre,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+function seg(opts,val,cb){
+ const d=el("div","seg");
+ opts.forEach(o=>{const b=el("button",null,o);b.type="button";b.dataset.v=o;if(val===o)b.classList.add("sel");
+  b.onclick=()=>{const nuevo=b.classList.contains("sel")?undefined:o;d.querySelectorAll("button").forEach(x=>x.classList.remove("sel"));if(nuevo)b.classList.add("sel");cb(nuevo)};
+  d.appendChild(b)});
+ return d}
+function campoNota(store,id,mostrar,val){
+ const n=el("textarea","nota-in");n.placeholder="Evidencia u observación: sección, tabla o párrafo y lo que se observa (se incorpora a la justificación).";
+ n.value=store[id]||"";n.style.display=mostrar(val)?"block":"none";
+ n.oninput=()=>{store[id]=n.value;guardar()};return n}
+
+/* ================= RÚBRICA 1: RENDER Y DECISIÓN ================= */
+const mostrar1=v=>v==="P"||v==="N";
+function renderR1(){
+ const cont=document.getElementById("r1-items");cont.innerHTML="";
+ R1.forEach(sec=>{
+  const card=el("div","tarjeta");card.appendChild(el("h3",null,sec.s));
+  sec.items.forEach(it=>{
+   const row=el("div","item");const izq=el("div");
+   izq.innerHTML='<span class="id">'+it.id+'</span><span class="tit">'+it.t+'</span><span class="badge b-'+it.c+'">'+CAR[it.c]+'</span><div class="det">'+it.q+'</div>';
+   const nota=campoNota(S.r1.notas,it.id,mostrar1,S.r1.resp[it.id]);izq.appendChild(nota);
+   row.appendChild(izq);
+   row.appendChild(seg(["C","P","N","NA"],S.r1.resp[it.id],v=>{if(v)S.r1.resp[it.id]=v;else delete S.r1.resp[it.id];nota.style.display=mostrar1(v)?"block":"none";guardar();resumenR1()}));
+   card.appendChild(row)});
+  cont.appendChild(card)});
+ resumenR1()}
+function decisionR1(){
+ let falt=0;const elim=[],ajustes=[];
+ R1.forEach(s=>s.items.forEach(it=>{
+  if(it.c==="I"||it.c==="V")return;
+  const v=S.r1.resp[it.id];
+  if(!v){falt++;return}
+  if(v==="NA")return;
+  if(it.c==="E"&&v==="N")elim.push(it.id);else if(v==="N"||v==="P")ajustes.push(it.id)}));
+ if(elim.length)return {k:"rechazo",cls:"bad",txt:"Rechazo sin evaluación",det:"Criterios eliminatorios no cumplidos: "+elim.join(", ")+(falt?" · "+falt+" criterio(s) sin registrar":"")};
+ if(falt)return {k:"pend",cls:"pend",txt:"Evaluación incompleta",det:"Faltan "+falt+" criterio(s) por registrar."};
+ if(ajustes.length)return {k:"ajustes",cls:"warn",txt:"Devolver para ajustes",det:"Criterios por subsanar: "+ajustes.join(", ")};
+ return {k:"pares",cls:"ok",txt:"Enviar a evaluación por pares",det:"Se cumplen todos los criterios eliminatorios y subsanables."}}
+function resumenR1(){const d=decisionR1();document.getElementById("r1-resumen").innerHTML='<div class="decision '+d.cls+'"><div class="dec-tit">Decisión: '+d.txt+'</div><div class="dec-det">'+d.det+'</div></div><p class="nota">E: eliminatorio · S: subsanable. Los criterios informativos y de valoración editorial no inciden en la decisión automática, pero se incluyen en la justificación si se marcan como P o N.</p>'}
+function refMs(m){return "el manuscrito"+(m.titulo?" «"+m.titulo.trim()+"»":"")+(m.codigo?" (código "+m.codigo+")":"")}
+function mayus(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function genJustR1(){
+ const m=S.r1.meta,d=decisionR1(),ref=refMs(m),resp=S.r1.resp,notas=S.r1.notas||{};
+ const items=R1.flatMap(s=>s.items);
+ const linea=(it,n)=>{let t=n+". "+it.id+" "+it.t+": "+(resp[it.id]==="P"?"cumplimiento parcial. ":"")+it.m;const o=punto(notas[it.id]);if(o)t+=" Observación del editor: "+o;return t};
+ const lista=arr=>arr.map((it,i)=>linea(it,i+1)).join("\n");
+ const elim=items.filter(it=>it.c==="E"&&resp[it.id]==="N");
+ const subs=items.filter(it=>(it.c==="S"&&(resp[it.id]==="N"||resp[it.id]==="P"))||(it.c==="E"&&resp[it.id]==="P"));
+ const val=items.filter(it=>(it.c==="V"||it.c==="I")&&(resp[it.id]==="N"||resp[it.id]==="P"));
+ if(d.k==="pend")return "La preevaluación está incompleta: faltan criterios por registrar. Complete la rúbrica para generar la justificación.";
+ let t="";
+ if(d.k==="rechazo"){
+  t="Una vez realizada la preevaluación editorial, se decidió no remitir "+ref+" a evaluación por pares. La decisión se fundamenta en el incumplimiento de "+(elim.length===1?"un criterio eliminatorio establecido":"los siguientes criterios eliminatorios establecidos")+" en las directrices para autores y en el enfoque y alcance de la revista PANORAMA:\n"+lista(elim);
+  if(val.length)t+="\n\nComo consideración adicional de la valoración editorial:\n"+lista(val);
+  if(subs.length)t+="\n\nAdemás, se identificaron aspectos formales que deberán atenderse en caso de una nueva postulación:\n"+lista(subs);
+  const soloAlcance=elim.every(it=>["A1","A3","B1"].includes(it.id));
+  if(soloAlcance)t+="\n\nEsta decisión responde a la falta de correspondencia con el enfoque y alcance de la revista y no constituye un juicio sobre la calidad del trabajo, que podría resultar pertinente para una publicación de otro campo.";
+  else if(elim.some(it=>it.id==="C2"))t+="\n\nLa revista aplica la detección de similitudes con fines formativos y de protección de la originalidad. Se recomienda revisar las prácticas de citación y atribución antes de postular el trabajo a otra publicación.";
+  t+="\n\nAgradecemos el interés en la revista PANORAMA.";
+ }else if(d.k==="ajustes"){
+  t=mayus(ref)+" cumple las condiciones de pertinencia temática y los criterios eliminatorios, pero requiere ajustes antes de remitirse a evaluación por pares. Se solicita atender los siguientes aspectos:\n"+lista(subs);
+  if(val.length)t+="\n\nSe sugiere, además, considerar lo siguiente:\n"+lista(val);
+  t+="\n\nUna vez realizados los ajustes, el manuscrito podrá cargarse nuevamente en el OJS para continuar el proceso editorial.";
+ }else{
+  t=mayus(ref)+" cumple las condiciones de pertinencia, postulación y presentación establecidas por la revista, por lo que se remite a evaluación por pares bajo la modalidad doble ciego.";
+  if(val.length)t+="\n\nSe registran, no obstante, las siguientes consideraciones editoriales:\n"+lista(val);
+ }
+ return t}
+
+/* ================= RÚBRICA 2: RENDER Y CÁLCULO ================= */
+const mostrar2=v=>v==="1"||v==="2"||v==="3";
+function renderR2(){
+ const cont=document.getElementById("r2-items");cont.innerHTML="";
+ document.getElementById("sel-enfoque").disabled=(S.r2.meta.tipo||"empirico")!=="empirico";
+ estructura().forEach(d=>{
+  const card=el("div","tarjeta");card.appendChild(el("h3",null,d.t+" · peso "+d.w));
+  let g=null;
+  d.items.forEach(it=>{
+   if(it.g&&it.g!==g){g=it.g;card.appendChild(el("h4","subgrupo",g))}
+   const row=el("div","item");const izq=el("div");
+   izq.innerHTML='<span class="id">'+it.id+'</span><span class="tit">'+it.t+'</span>'+(it.k?'<span class="badge b-crit">★ Crítico</span>':'')+'<div class="det"><b>Nivel 4:</b> '+it.n4+'</div><div class="alerta"><b>Alertas (1 a 2):</b> '+it.al+'</div>';
+   const nota=campoNota(S.r2.notas,it.id,mostrar2,S.r2.resp[it.id]);izq.appendChild(nota);
+   row.appendChild(izq);
+   row.appendChild(seg(["1","2","3","4","NA"],S.r2.resp[it.id],v=>{if(v)S.r2.resp[it.id]=v;else delete S.r2.resp[it.id];nota.style.display=mostrar2(v)?"block":"none";guardar();resumenR2()}));
+   card.appendChild(row)});
+  cont.appendChild(card)});
+ resumenR2()}
+function calcular(){
+ let tot=0,wSum=0,falt=0;const crit=[],filas=[];
+ estructura().forEach(d=>{
+  const vals=[];
+  d.items.forEach(it=>{const v=S.r2.resp[it.id];if(!v){falt++;return}if(v==="NA")return;vals.push(+v);if(it.k)crit.push({id:it.id,v:+v})});
+  if(vals.length){const p=vals.reduce((a,b)=>a+b,0)/vals.length;const sc=p/4*d.w;tot+=sc;wSum+=d.w;filas.push({d,p,sc})}else filas.push({d,p:null,sc:null})});
+ const total=wSum?tot/wSum*100:0;
+ const c1=crit.filter(c=>c.v===1).map(c=>c.id),c2=crit.filter(c=>c.v===2).map(c=>c.id);
+ let concepto,cls;
+ if(c1.length){concepto="Rechazado";cls="bad"}
+ else if(falt){concepto="Evaluación incompleta";cls="pend"}
+ else if(total>=90&&crit.every(c=>c.v>=3)){concepto="Aprobado sin modificaciones";cls="ok"}
+ else if(total>=60){concepto="Aprobado con modificaciones";cls="warn"}
+ else{concepto="Rechazado";cls="bad"}
+ const alertas=[];if(c1.length)alertas.push("Criterios ★ en 1: "+c1.join(", "));if(c2.length)alertas.push("Criterios ★ en 2: "+c2.join(", "));
+ return {total,falt,filas,concepto,cls,alertas}}
+function resumenR2(){
+ const r=calcular();
+ let h='<div class="decision '+r.cls+'"><div class="dec-tit">Concepto propuesto: '+r.concepto+'</div><div class="dec-det">Puntaje ponderado: <b>'+fmt(r.total,1)+'</b> / 100'+(r.falt?' · '+r.falt+' criterio(s) sin calificar':'')+'</div>'+(r.alertas.length?'<div class="dec-det">'+r.alertas.join(" · ")+'</div>':'')+'</div>';
+ h+='<table class="tabla"><thead><tr><th>Dimensión</th><th>Peso</th><th>Promedio (1 a 4)</th><th>Puntaje</th></tr></thead><tbody>';
+ r.filas.forEach(f=>{h+='<tr><td>'+f.d.t+'</td><td>'+f.d.w+'</td><td>'+(f.p==null?"–":fmt(f.p,2))+'</td><td>'+(f.sc==null?"–":fmt(f.sc,1))+'</td></tr>'});
+ h+='</tbody></table><p class="nota">Regla orientativa. El criterio experto prevalece si se justifica ante el editor.</p>';
+ document.getElementById("r2-resumen").innerHTML=h}
+function genJustR2(){
+ const r=calcular(),notas=S.r2.notas||{};
+ if(r.cls==="pend")return "La evaluación está incompleta: faltan "+r.falt+" criterio(s) por calificar. Complete la rúbrica para generar la justificación.";
+ const its=estructura().flatMap(d=>d.items),nv=id=>S.r2.resp[id],obs=it=>punto(notas[it.id]);
+ const linea=(it,n)=>n+". "+it.id+" "+it.t+" (nivel "+nv(it.id)+" de 4). Situación observada: "+(obs(it)||it.al)+" Lo esperado: "+it.n4;
+ const lista=arr=>arr.map((it,i)=>linea(it,i+1)).join("\n");
+ const c1=its.filter(it=>it.k&&nv(it.id)==="1"),c2=its.filter(it=>it.k&&nv(it.id)==="2");
+ const o1=its.filter(it=>!it.k&&nv(it.id)==="1"),o2=its.filter(it=>!it.k&&nv(it.id)==="2");
+ const t3=its.filter(it=>nv(it.id)==="3"&&obs(it));
+ const bajas=r.filas.filter(f=>f.p!=null&&f.p<2.5),altas=r.filas.filter(f=>f.p!=null&&f.p>=3.5);
+ const pts=fmt(r.total,1);
+ const fort=altas.length?"\n\nFortalezas identificadas: "+altas.map(f=>f.d.t+" (promedio "+fmt(f.p,2)+")").join("; ")+".":"";
+ let t;
+ if(r.concepto==="Rechazado"){
+  t="El manuscrito obtuvo un puntaje ponderado de "+pts+" sobre 100. El concepto de rechazo se fundamenta en los siguientes aspectos.";
+  if(c1.length)t+="\n\nCriterios críticos calificados como insuficientes, que comprometen la validez del estudio:\n"+lista(c1);
+  if(r.total<60)t+="\n\nEl puntaje ponderado es inferior al mínimo de 60 puntos que la rúbrica establece para un concepto favorable.";
+  if(bajas.length)t+="\n\nDimensiones con desempeño insuficiente (promedio inferior a 2,5 sobre 4): "+bajas.map(f=>f.d.t+" ("+fmt(f.p,2)+")").join("; ")+".";
+  const otros=c2.concat(o1,o2);
+  if(otros.length)t+="\n\nOtros criterios con deficiencias:\n"+lista(otros);
+  if(r.falt)t+="\n\nNota: el concepto se determinó por la regla de criterios críticos; quedan "+r.falt+" criterio(s) sin calificar.";
+  t+="\n\nPor lo expuesto, el manuscrito no reúne, en su versión actual, las condiciones de calidad científica y coherencia metodológica requeridas para su publicación en la revista PANORAMA.";
+ }else if(r.concepto==="Aprobado con modificaciones"){
+  t="El manuscrito obtuvo un puntaje ponderado de "+pts+" sobre 100. Se recomienda su publicación condicionada a la atención de las modificaciones que se indican a continuación.";
+  if(c2.length)t+="\n\nCriterios críticos que requieren mejoras sustanciales:\n"+lista(c2);
+  const may=o1.concat(o2);if(may.length)t+="\n\nModificaciones mayores:\n"+lista(may);
+  if(t3.length)t+="\n\nModificaciones menores:\n"+t3.map((it,i)=>(i+1)+". "+it.id+" "+it.t+": "+obs(it)).join("\n");
+  if(!c2.length&&!may.length&&!t3.length)t+="\n\nNo se registraron criterios en niveles 1 o 2. Los ajustes corresponden a criterios calificados como adecuados (nivel 3), que deben detallarse en los comentarios para los autores.";
+  t+=fort;
+ }else{
+  t="El manuscrito obtuvo un puntaje ponderado de "+pts+" sobre 100 y todos los criterios críticos alcanzaron al menos el nivel adecuado. Se recomienda su publicación sin modificaciones."+fort;
+  if(t3.length)t+="\n\nSugerencias opcionales:\n"+t3.map((it,i)=>(i+1)+". "+it.id+" "+it.t+": "+obs(it)).join("\n");
+ }
+ return t}
+function autoMayores(){
+ const its=estructura().flatMap(d=>d.items),nv=id=>S.r2.resp[id],notas=S.r2.notas||{};
+ const sel=its.filter(it=>nv(it.id)==="1"||nv(it.id)==="2").sort((a,b)=>(+nv(a.id))-(+nv(b.id))||(b.k?1:0)-(a.k?1:0));
+ return sel.map((it,i)=>(i+1)+". "+it.t+". "+(punto(notas[it.id])||it.al)+" Se espera que "+it.n4.charAt(0).toLowerCase()+it.n4.slice(1)).join("\n")}
+function autoMenores(){
+ const its=estructura().flatMap(d=>d.items),notas=S.r2.notas||{};
+ return its.filter(it=>S.r2.resp[it.id]==="3"&&punto(notas[it.id])).map((it,i)=>(i+1)+". "+it.t+". "+punto(notas[it.id])).join("\n")}
+
+/* ================= GENERADOR DOCX (sin dependencias) ================= */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zip(files){
+ const enc=new TextEncoder(),parts=[],central=[];let off=0;
+ files.forEach(f=>{
+  const nm=enc.encode(f.name),d=enc.encode(f.data),c=crc32(d);
+  const h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);
+  h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+  parts.push(new Uint8Array(h.buffer),nm,d);
+  const cd=new DataView(new ArrayBuffer(46));
+  cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x0800,true);cd.setUint16(10,0,true);cd.setUint16(12,0,true);cd.setUint16(14,0x21,true);
+  cd.setUint32(16,c,true);cd.setUint32(20,d.length,true);cd.setUint32(24,d.length,true);cd.setUint16(28,nm.length,true);cd.setUint32(42,off,true);
+  central.push(new Uint8Array(cd.buffer),nm);
+  off+=30+nm.length+d.length});
+ const size=central.reduce((a,b)=>a+b.length,0);
+ const e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...central,new Uint8Array(e.buffer)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})}
+const NSW='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+const W={
+ esc:s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),
+ r:(t,o={})=>'<w:r><w:rPr>'+(o.b?'<w:b/>':'')+(o.i?'<w:i/>':'')+(o.c?'<w:color w:val="'+o.c+'"/>':'')+(o.sz?'<w:sz w:val="'+o.sz+'"/><w:szCs w:val="'+o.sz+'"/>':'')+'</w:rPr><w:t xml:space="preserve">'+W.esc(t)+'</w:t></w:r>',
+ p:(runs,o={})=>'<w:p><w:pPr>'+(o.st?'<w:pStyle w:val="'+o.st+'"/>':'')+(o.al?'<w:jc w:val="'+o.al+'"/>':'')+'</w:pPr>'+(Array.isArray(runs)?runs.join(""):W.r(runs,o))+'</w:p>',
+ h1:t=>W.p(t,{st:"Heading1"}),h2:t=>W.p(t,{st:"Heading2"}),h3:t=>W.p(t,{st:"Heading3"}),
+ txt:(t,o={})=>String(t||"").split(/\n/).map(l=>W.p(l,Object.assign({al:"both"},o))).join(""),
+ kv:(k,v)=>W.p([W.r(k+": ",{b:true}),W.r(v==null||v===""?"—":v)]),
+ tabla:(cab,filas,anchos)=>{
+  const tc=(t,w,h)=>'<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(h?'<w:shd w:val="clear" w:color="auto" w:fill="DCE4EE"/>':'')+'</w:tcPr>'+String(t==null?"":t).split(/\n/).map(l=>'<w:p><w:pPr><w:spacing w:after="0"/></w:pPr>'+W.r(l,{b:h,sz:18})+'</w:p>').join("")+'</w:tc>';
+  let x='<w:tbl><w:tblPr><w:tblStyle w:val="Tabla"/><w:tblW w:w="'+anchos.reduce((a,b)=>a+b,0)+'" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>'+anchos.map(a=>'<w:gridCol w:w="'+a+'"/>').join("")+'</w:tblGrid>';
+  x+='<w:tr><w:trPr><w:tblHeader/></w:trPr>'+cab.map((c,i)=>tc(c,anchos[i],true)).join("")+'</w:tr>';
+  filas.forEach(f=>{x+='<w:tr><w:trPr><w:cantSplit/></w:trPr>'+f.map((c,i)=>tc(c,anchos[i],false)).join("")+'</w:tr>'});
+  return x+'</w:tbl>'+W.p("")}
+};
+const STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles '+NSW+'><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="es-CO"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'
++'<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>'
++'<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="160"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:color w:val="1F3A5F"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:style>'
++'<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="100"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:color w:val="2D5A8A"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr></w:style>'
++'<w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="160" w:after="60"/><w:outlineLvl w:val="2"/></w:pPr><w:rPr><w:b/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>'
++'<w:style w:type="table" w:styleId="Tabla"><w:name w:val="Tabla"/><w:tblPr><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="BFC5CC"/><w:left w:val="single" w:sz="4" w:space="0" w:color="BFC5CC"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="BFC5CC"/><w:right w:val="single" w:sz="4" w:space="0" w:color="BFC5CC"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="BFC5CC"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="BFC5CC"/></w:tblBorders><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>';
+function docx(body){
+ const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document '+NSW+'><w:body>'+body+'<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
+ return zip([
+  {name:"[Content_Types].xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'},
+  {name:"_rels/.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+  {name:"word/_rels/document.xml.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+  {name:"word/document.xml",data:doc},
+  {name:"word/styles.xml",data:STYLES}])}
+const COLOR={ok:"1E7A46",warn:"B26B00",bad:"B3261E",pend:"5B6675"};
+const ENCAB=()=>W.p("Revista PANORAMA · Institución Universitaria Politécnico Grancolombiano",{sz:18,c:"5B6675"});
+const PIE=t=>W.p(t,{i:true,sz:16,c:"5B6675"});
+
+/* ---------- Informes Word ---------- */
+function wordR1(){
+ const m=S.r1.meta,d=decisionR1(),just=(S.r1.just||"").trim()||genJustR1();
+ let b=ENCAB()+W.h1("Informe de preevaluación editorial");
+ b+=W.kv("Código OJS",m.codigo)+W.kv("Título del manuscrito",m.titulo)+W.kv("Fecha de recepción",m.fecha)+W.kv("Editor responsable",m.editor)+W.kv("Tipología declarada",m.tipologia)+W.kv("Subárea",m.subarea)+W.kv("Similitud (Compilatio)",m.similitud?m.similitud+" %":"");
+ b+=W.h2("Decisión")+W.p(d.txt,{b:true,c:COLOR[d.cls],sz:26});
+ b+=W.h2("Justificación")+W.txt(just);
+ if((S.r1.obs||"").trim())b+=W.h2("Observaciones adicionales para el autor")+W.txt(S.r1.obs);
+ b+=W.h2("Registro de criterios");
+ R1.forEach(s=>{b+=W.h3(s.s)+W.tabla(["Nº","Criterio","Carácter","Registro","Observación"],s.items.map(it=>[it.id,it.t,CAR[it.c],S.r1.resp[it.id]?REG[S.r1.resp[it.id]]:"Sin registrar",(S.r1.notas||{})[it.id]||""]),[650,2500,1350,1450,3410])});
+ b+=PIE("Informe generado con la rúbrica de preevaluación editorial de la revista PANORAMA.");
+ bajar("Preevaluacion_editorial_"+cod()+".docx",docx(b))}
+const TIPOS={empirico:"Investigación empírica",revision:"Revisión, metaanálisis o bibliometría",reflexion:"Reflexión",sistematizacion:"Sistematización de experiencias"};
+const ENF={cuant:"Cuantitativo",cual:"Cualitativo",mixto:"Mixto"};
+function wordR2Editor(){
+ const m=S.r2.meta,c=S.r2.com||{},r=calcular(),just=(S.r2.just||"").trim()||genJustR2();
+ let b=ENCAB()+W.h1("Informe de evaluación por pares · Para el editor");
+ b+=W.kv("Código OJS",m.codigo)+W.kv("Título del manuscrito",m.titulo)+W.kv("Código del evaluador",m.evaluador)+W.kv("Fecha",m.fecha)+W.kv("Tipología",TIPOS[m.tipo||"empirico"]);
+ if((m.tipo||"empirico")==="empirico")b+=W.kv("Enfoque",ENF[m.enfoque||"cuant"]);
+ b+=W.kv("Declaración de ausencia de conflicto de interés",m.sinConflicto?"Sí":"No registrada");
+ b+=W.h2("Concepto")+W.p(r.concepto,{b:true,c:COLOR[r.cls],sz:26})+W.p("Puntaje ponderado: "+fmt(r.total,1)+" / 100"+(r.alertas.length?". "+r.alertas.join(". "):""));
+ b+=W.h2("Justificación del concepto")+W.txt(just);
+ b+=W.h2("Puntaje por dimensión")+W.tabla(["Dimensión","Peso","Promedio (1 a 4)","Puntaje"],r.filas.map(f=>[f.d.t,String(f.d.w),f.p==null?"—":fmt(f.p,2),f.sc==null?"—":fmt(f.sc,1)]),[5160,1000,1700,1500]);
+ b+=W.h2("Calificación por criterio");
+ estructura().forEach(d=>{b+=W.h3(d.t)+W.tabla(["Nº","Criterio","Nivel","Observación"],d.items.map(it=>[it.id+(it.k?" ★":""),it.t,S.r2.resp[it.id]||"Sin calificar",(S.r2.notas||{})[it.id]||""]),[800,3200,1100,4260])});
+ b+=W.h2("Comentarios para los autores")+W.h3("Resumen del estudio")+W.txt(c.resumen||"—")+W.h3("Comentarios mayores")+W.txt((c.mayores||"").trim()||autoMayores()||"—")+W.h3("Comentarios menores")+W.txt((c.menores||"").trim()||autoMenores()||"—");
+ b+=W.h2("Comentarios confidenciales para el editor")+W.kv("Prioridad para la revista",c.prioridad)+W.txt(c.confidencial||"—");
+ b+=PIE("Documento confidencial para el equipo editorial. Generado con la rúbrica de evaluación por pares de la revista PANORAMA.");
+ bajar("Evaluacion_editor_"+cod()+".docx",docx(b))}
+function wordR2Autores(){
+ const m=S.r2.meta,c=S.r2.com||{};
+ let b=ENCAB()+W.h1("Informe de evaluación por pares · Para los autores");
+ b+=W.kv("Código OJS",m.codigo)+W.kv("Título del manuscrito",m.titulo)+W.kv("Fecha",m.fecha);
+ b+=W.p("Modalidad de evaluación: doble ciego. Este informe no incluye la identidad del evaluador ni su concepto, que se comunica a través del editor.",{i:true,sz:18,c:"5B6675"});
+ b+=W.h2("Resumen del estudio")+W.txt(c.resumen||"—");
+ b+=W.h2("Comentarios mayores")+W.txt((c.mayores||"").trim()||autoMayores()||"No se registraron comentarios mayores.");
+ b+=W.h2("Comentarios menores")+W.txt((c.menores||"").trim()||autoMenores()||"No se registraron comentarios menores.");
+ b+=PIE("Informe generado con la rúbrica de evaluación por pares de la revista PANORAMA.");
+ bajar("Evaluacion_autores_"+cod()+".docx",docx(b))}
+
+/* ================= ROL Y NAVEGACIÓN ================= */
+function irA(id){
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("activo",x.dataset.tab===id));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("activo",p.id===id));
+ window.scrollTo(0,0)}
+function aplicarRol(){
+ document.body.classList.toggle("rol-editor",S.rol==="editor");
+ document.body.classList.toggle("rol-evaluador",S.rol==="evaluador");
+ document.querySelectorAll("nav button[data-rol]").forEach(b=>b.style.display=(b.dataset.rol===S.rol)?"":"none");
+ document.querySelectorAll(".rol").forEach(b=>b.classList.toggle("sel",b.dataset.r===S.rol));
+ document.getElementById("rol-badge").textContent=S.rol==="editor"?"Rol activo: Editor · Preevaluación editorial":S.rol==="evaluador"?"Rol activo: Evaluador par · Evaluación de calidad científica":"Seleccione un rol para comenzar"}
+document.querySelectorAll(".rol").forEach(b=>b.addEventListener("click",()=>{S.rol=b.dataset.r;guardar();aplicarRol();irA(S.rol==="editor"?"p1":"p2")}));
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>irA(b.dataset.tab)));
+
+/* ================= ENLACES DE INTERFAZ ================= */
+function sincronizar(){document.querySelectorAll("[data-k]").forEach(inp=>{const x=getK(inp.dataset.k);if(inp.type==="checkbox")inp.checked=!!x;else inp.value=x==null?"":x})}
+document.querySelectorAll("[data-k]").forEach(inp=>{
+ const ev=(inp.tagName==="SELECT"||inp.type==="checkbox")?"change":"input";
+ inp.addEventListener(ev,()=>{setK(inp.dataset.k,inp.type==="checkbox"?inp.checked:inp.value);guardar();
+  if(inp.dataset.k==="r2.meta.tipo"||inp.dataset.k==="r2.meta.enfoque")renderR2()})});
+document.getElementById("b-just1").onclick=()=>{if((S.r1.just||"").trim()&&!confirm("¿Reemplazar la justificación actual por una nueva generada a partir de los criterios?"))return;S.r1.just=genJustR1();guardar();sincronizar()};
+document.getElementById("b-just2").onclick=()=>{if((S.r2.just||"").trim()&&!confirm("¿Reemplazar la justificación actual por una nueva generada a partir de los criterios?"))return;S.r2.just=genJustR2();guardar();sincronizar()};
+document.getElementById("b-word1").onclick=wordR1;
+document.getElementById("b-word2e").onclick=wordR2Editor;
+document.getElementById("b-word2a").onclick=wordR2Autores;
+document.getElementById("b-guardar").onclick=()=>bajar("evaluacion_"+cod()+".json",new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));
+document.getElementById("b-cargar").onclick=()=>document.getElementById("f-cargar").click();
+document.getElementById("f-cargar").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d.r1||!d.r2)throw 0;S=normalizar(d);guardar();sincronizar();renderR1();renderR2();aplicarRol()}catch(x){alert("El archivo no corresponde a una evaluación válida.")}};rd.readAsText(f);e.target.value=""};
+document.getElementById("b-nuevo").onclick=()=>{if(confirm("¿Borrar la evaluación actual y empezar una nueva? Guarde antes el JSON si lo necesita.")){const rol=S.rol;S=nuevoEstado();S.rol=rol;guardar();sincronizar();renderR1();renderR2();aplicarRol()}};
+
+sincronizar();renderR1();renderR2();aplicarRol();
+</script>
+</body>
+</html>
