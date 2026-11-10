@@ -29,6 +29,7 @@ label.campo{display:flex;flex-direction:column;font-size:.84rem;color:var(--suav
 input[type=text],input[type=date],input[type=number],select,textarea{font:inherit;font-size:.92rem;padding:7px 9px;border:1px solid var(--borde);border-radius:6px;background:#fff;color:var(--texto)}
 textarea{width:100%;min-height:90px;resize:vertical}
 textarea.nota-in{min-height:52px;margin-top:6px;font-size:.85rem;background:#fffdf6}
+.nota-na{font-size:.84rem;color:var(--suave);font-style:italic;margin-top:6px}
 textarea.just{min-height:260px;font-size:.9rem}
 .item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:10px 0;border-top:1px solid #eceff3}
 .item .tit{font-weight:600}
@@ -410,9 +411,15 @@ function seg(opts,val,cb){
   d.appendChild(b)});
  return d}
 function campoNota(store,id,mostrar,val){
+ const w=el("div");
  const n=el("textarea","nota-in");n.placeholder="Evidencia u observación: sección, tabla o párrafo y lo que se observa (se incorpora a la justificación).";
- n.value=store[id]||"";n.style.display=mostrar(val)?"block":"none";
- n.oninput=()=>{store[id]=n.value;guardar()};return n}
+ n.value=store[id]||"";
+ n.oninput=()=>{store[id]=n.value;guardar()};
+ const na=el("div","nota-na","Observación: No aplica (NA)");
+ w.appendChild(n);w.appendChild(na);
+ w.actualizar=v=>{n.style.display=mostrar(v)?"block":"none";na.style.display=(v&&!mostrar(v))?"block":"none"};
+ w.actualizar(val);
+ return w}
 
 /* ================= RÚBRICA 1: RENDER Y DECISIÓN ================= */
 const mostrar1=v=>v==="P"||v==="N";
@@ -425,7 +432,7 @@ function renderR1(){
    izq.innerHTML='<span class="id">'+it.id+'</span><span class="tit">'+it.t+'</span><span class="badge b-'+it.c+'">'+CAR[it.c]+'</span><div class="det">'+it.q+'</div>';
    const nota=campoNota(S.r1.notas,it.id,mostrar1,S.r1.resp[it.id]);izq.appendChild(nota);
    row.appendChild(izq);
-   row.appendChild(seg(["C","P","N","NA"],S.r1.resp[it.id],v=>{if(v)S.r1.resp[it.id]=v;else delete S.r1.resp[it.id];nota.style.display=mostrar1(v)?"block":"none";guardar();resumenR1()}));
+   row.appendChild(seg(["C","P","N","NA"],S.r1.resp[it.id],v=>{if(v)S.r1.resp[it.id]=v;else delete S.r1.resp[it.id];nota.actualizar(v);guardar();resumenR1()}));
    card.appendChild(row)});
   cont.appendChild(card)});
  resumenR1()}
@@ -474,6 +481,8 @@ function genJustR1(){
 
 /* ================= RÚBRICA 2: RENDER Y CÁLCULO ================= */
 const mostrar2=v=>v==="1"||v==="2"||v==="3";
+const obsR1=id=>{const v=S.r1.resp[id];return mostrar1(v)?((S.r1.notas||{})[id]||""):(v?"No aplica (NA)":"")};
+const obsR2=id=>{const v=S.r2.resp[id];return mostrar2(v)?((S.r2.notas||{})[id]||""):(v?"No aplica (NA)":"")};
 function renderR2(){
  const cont=document.getElementById("r2-items");cont.innerHTML="";
  document.getElementById("sel-enfoque").disabled=(S.r2.meta.tipo||"empirico")!=="empirico";
@@ -486,7 +495,7 @@ function renderR2(){
    izq.innerHTML='<span class="id">'+it.id+'</span><span class="tit">'+it.t+'</span>'+(it.k?'<span class="badge b-crit">★ Crítico</span>':'')+'<div class="det"><b>Nivel 4:</b> '+it.n4+'</div><div class="alerta"><b>Alertas (1 a 2):</b> '+it.al+'</div>';
    const nota=campoNota(S.r2.notas,it.id,mostrar2,S.r2.resp[it.id]);izq.appendChild(nota);
    row.appendChild(izq);
-   row.appendChild(seg(["1","2","3","4","NA"],S.r2.resp[it.id],v=>{if(v)S.r2.resp[it.id]=v;else delete S.r2.resp[it.id];nota.style.display=mostrar2(v)?"block":"none";guardar();resumenR2()}));
+   row.appendChild(seg(["1","2","3","4","NA"],S.r2.resp[it.id],v=>{if(v)S.r2.resp[it.id]=v;else delete S.r2.resp[it.id];nota.actualizar(v);guardar();resumenR2()}));
    card.appendChild(row)});
   cont.appendChild(card)});
  resumenR2()}
@@ -617,7 +626,7 @@ function wordR1(){
  b+=W.h2("Justificación")+W.txt(just);
  if((S.r1.obs||"").trim())b+=W.h2("Observaciones adicionales para el autor")+W.txt(S.r1.obs);
  b+=W.h2("Registro de criterios");
- R1.forEach(s=>{b+=W.h3(s.s)+W.tabla(["Nº","Criterio","Carácter","Registro","Observación"],s.items.map(it=>[it.id,it.t,CAR[it.c],S.r1.resp[it.id]?REG[S.r1.resp[it.id]]:"Sin registrar",(S.r1.notas||{})[it.id]||""]),[650,2500,1350,1450,3410])});
+ R1.forEach(s=>{b+=W.h3(s.s)+W.tabla(["Nº","Criterio","Carácter","Registro","Observación"],s.items.map(it=>[it.id,it.t,CAR[it.c],S.r1.resp[it.id]?REG[S.r1.resp[it.id]]:"Sin registrar",(obsR1(it.id)650,2500,1350,1450,3410])});
  b+=PIE("Informe generado con la rúbrica de preevaluación editorial de la revista PANORAMA.");
  bajar("Preevaluacion_editorial_"+cod()+".docx",docx(b))}
 const TIPOS={empirico:"Investigación empírica",revision:"Revisión, metaanálisis o bibliometría",reflexion:"Reflexión",sistematizacion:"Sistematización de experiencias"};
@@ -632,7 +641,7 @@ function wordR2Editor(){
  b+=W.h2("Justificación del concepto")+W.txt(just);
  b+=W.h2("Puntaje por dimensión")+W.tabla(["Dimensión","Peso","Promedio (1 a 4)","Puntaje"],r.filas.map(f=>[f.d.t,String(f.d.w),f.p==null?"—":fmt(f.p,2),f.sc==null?"—":fmt(f.sc,1)]),[5160,1000,1700,1500]);
  b+=W.h2("Calificación por criterio");
- estructura().forEach(d=>{b+=W.h3(d.t)+W.tabla(["Nº","Criterio","Nivel","Observación"],d.items.map(it=>[it.id+(it.k?" ★":""),it.t,S.r2.resp[it.id]||"Sin calificar",(S.r2.notas||{})[it.id]||""]),[800,3200,1100,4260])});
+ estructura().forEach(d=>{b+=W.h3(d.t)+W.tabla(["Nº","Criterio","Nivel","Observación"],d.items.map(it=>[it.id+(it.k?" ★":""),it.t,S.r2.resp[it.id]||"Sin calificar",(obsR2(it.id)]),[800,3200,1100,4260])});
  b+=W.h2("Comentarios para los autores")+W.h3("Resumen del estudio")+W.txt(c.resumen||"—")+W.h3("Comentarios mayores")+W.txt((c.mayores||"").trim()||autoMayores()||"—")+W.h3("Comentarios menores")+W.txt((c.menores||"").trim()||autoMenores()||"—");
  b+=W.h2("Comentarios confidenciales para el editor")+W.kv("Prioridad para la revista",c.prioridad)+W.txt(c.confidencial||"—");
  b+=PIE("Documento confidencial para el equipo editorial. Generado con la rúbrica de evaluación por pares de la revista PANORAMA.");
