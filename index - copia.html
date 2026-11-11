@@ -202,7 +202,7 @@ footer.creditos{max-width:1100px;margin:0 auto;padding:14px 20px 28px;text-align
   <section class="panel" id="p3">
     <div class="tarjeta">
       <h2>Flujo editorial</h2>
-      <p><b>Editor (Rúbrica 1).</b> Se aplica antes de asignar pares. Un criterio eliminatorio (E) marcado como N lleva a rechazo sin evaluación. Un subsanable (S) marcado como P o N lleva a devolución para ajustes. Si todo cumple, el manuscrito se envía a dos evaluadores.</p>
+      <p><b>Editor (Rúbrica 1).</b> Se aplica antes de asignar pares. Un criterio eliminatorio (E) marcado como N lleva a rechazo sin evaluación. Son eliminatorios la pertinencia temática, la tipología, la originalidad y similitud, las normas de presentación (sección D) y la ética, las políticas y la declaración de uso de inteligencia artificial (sección E), porque su incumplimiento indica que el manuscrito no se preparó conforme a las directrices de la revista. Un eliminatorio marcado como P, o un subsanable (S) marcado como P o N, lleva a devolución para ajustes. Si todo cumple, el manuscrito se envía a dos evaluadores.</p>
       <p><b>Evaluador (Rúbrica 2).</b> El puntaje de cada dimensión es el promedio de sus criterios dividido entre 4 y multiplicado por su peso. Los NA se excluyen. Si una dimensión queda sin calificar, el total se reescala a 100.</p>
       <table class="tabla"><thead><tr><th>Condición</th><th>Concepto</th></tr></thead><tbody>
         <tr><td>90 o más y todos los ★ con 3 o más</td><td>Aprobado sin modificaciones</td></tr>
@@ -265,20 +265,20 @@ const R1=[
  {id:"C5",t:"Formato de información de autores",c:"S",q:"Diligenciado con datos completos de todos los autores, incluido el ORCID.",m:"El formato de información de autores está incompleto o no se cargó."},
  {id:"C6",t:"Archivos",c:"S",q:"Dos archivos independientes (manuscrito en Word y formato de autores) en los campos correspondientes del OJS.",m:"Los archivos no se cargaron de forma independiente en los campos correspondientes del OJS o el manuscrito no está en formato Word."}]},
 {s:"D. Normas de presentación",items:[
- {id:"D1",t:"Título",c:"S",q:"En español, inglés y portugués; máximo 15 palabras en cada idioma; versiones equivalentes.",m:"El título no se presenta en español, inglés y portugués, supera las 15 palabras o sus versiones no son equivalentes."},
- {id:"D2",t:"Resumen",c:"S",q:"En los tres idiomas; máximo 300 palabras; incluye objetivo, método, resultados destacados y punto central de la discusión.",m:"El resumen no se presenta en los tres idiomas, supera las 300 palabras o no incluye objetivo, método, resultados destacados y punto central de la discusión."},
- {id:"D3",t:"Palabras clave",c:"S",q:"Entre 3 y 5, en los tres idiomas, tomadas del Tesauro de la UNESCO.",m:"Las palabras clave no cumplen el número (3 a 5), la presentación en tres idiomas o la correspondencia con el Tesauro de la UNESCO."},
- {id:"D4",t:"Tipografía",c:"S",q:"Times New Roman 12 o Arial 11.",m:"La tipografía no corresponde a Times New Roman 12 o Arial 11."},
- {id:"D5",t:"Interlineado y sangría",c:"S",q:"Sangría de primera línea; interlineado 1,5 en el artículo empírico y doble en revisión, reflexión y sistematización.",m:"El interlineado o la sangría no corresponden a lo exigido para la tipología."},
- {id:"D6",t:"Niveles de titulación",c:"S",q:"Siguen APA 7.",m:"Los niveles de titulación no siguen las normas APA (7.ª ed.)."},
- {id:"D7",t:"Tablas y figuras",c:"S",q:"APA 7: numeradas, con título, con nota cuando aplica y citadas en el texto.",m:"Las tablas o figuras no siguen las normas APA (7.ª ed.)."},
- {id:"D8",t:"Citas y referencias",c:"S",q:"APA 7; correspondencia completa entre citas y lista; DOI cuando existe.",m:"Las citas y referencias no siguen las normas APA (7.ª ed.) o no hay correspondencia completa entre las citas y la lista de referencias."},
- {id:"D9",t:"Número de referencias",c:"S",q:"Mínimo 30 en artículos de investigación.",m:"El número de referencias es inferior al mínimo de 30 exigido para artículos de investigación."}]},
-{s:"E. Ética y políticas",items:[
- {id:"E1",t:"Estudios con personas",c:"S",q:"Aval de comité de ética o justificación de por qué no aplica; consentimiento informado, y asentimiento más consentimiento de acudientes cuando hay menores. Eliminatorio si hay indicios de vulneración de derechos.",m:"No se declaran el aval ético ni el consentimiento informado (o el asentimiento y el consentimiento de los acudientes, en el caso de menores) del estudio con personas."},
- {id:"E2",t:"Licencia y acceso abierto",c:"S",q:"Aceptación de CC BY-NC-ND 4.0, acceso abierto sin APC y cesión del derecho de primera publicación.",m:"No consta la aceptación de la licencia CC BY-NC-ND 4.0 ni de las condiciones de acceso abierto de la revista."}]}
+ {id:"D1",t:"Título",c:"E",q:"En español, inglés y portugués; máximo 15 palabras en cada idioma; versiones equivalentes.",m:"El título no se presenta en español, inglés y portugués, supera las 15 palabras o sus versiones no son equivalentes."},
+ {id:"D2",t:"Resumen",c:"E",q:"En los tres idiomas; máximo 300 palabras; incluye objetivo, método, resultados destacados y punto central de la discusión.",m:"El resumen no se presenta en los tres idiomas, supera las 300 palabras o no incluye objetivo, método, resultados destacados y punto central de la discusión."},
+ {id:"D3",t:"Palabras clave",c:"E",q:"Entre 3 y 5, en los tres idiomas, tomadas del Tesauro de la UNESCO.",m:"Las palabras clave no cumplen el número (3 a 5), la presentación en tres idiomas o la correspondencia con el Tesauro de la UNESCO."},
+ {id:"D4",t:"Tipografía",c:"E",q:"Times New Roman 12 o Arial 11.",m:"La tipografía no corresponde a Times New Roman 12 o Arial 11."},
+ {id:"D5",t:"Interlineado y sangría",c:"E",q:"Sangría de primera línea; interlineado 1,5 en el artículo empírico y doble en revisión, reflexión y sistematización.",m:"El interlineado o la sangría no corresponden a lo exigido para la tipología."},
+ {id:"D6",t:"Niveles de titulación",c:"E",q:"Siguen APA 7.",m:"Los niveles de titulación no siguen las normas APA (7.ª ed.)."},
+ {id:"D7",t:"Tablas y figuras",c:"E",q:"APA 7: numeradas, con título, con nota cuando aplica y citadas en el texto.",m:"Las tablas o figuras no siguen las normas APA (7.ª ed.)."},
+ {id:"D8",t:"Citas y referencias",c:"E",q:"APA 7; correspondencia completa entre citas y lista; DOI cuando existe.",m:"Las citas y referencias no siguen las normas APA (7.ª ed.) o no hay correspondencia completa entre las citas y la lista de referencias."},
+ {id:"D9",t:"Número de referencias",c:"E",q:"Mínimo 30 en artículos de investigación.",m:"El número de referencias es inferior al mínimo de 30 exigido para artículos de investigación."}]},
+{s:"E. Ética, políticas y uso de inteligencia artificial",items:[
+ {id:"E1",t:"Estudios con personas",c:"E",q:"Aval de comité de ética o justificación de por qué no aplica; consentimiento informado, y asentimiento más consentimiento de acudientes cuando hay menores. Los indicios de vulneración de derechos llevan a rechazo aunque la documentación esté completa.",m:"No se declaran el aval ético ni el consentimiento informado (o el asentimiento y el consentimiento de los acudientes, en el caso de menores) del estudio con personas."},
+ {id:"E2",t:"Licencia y acceso abierto",c:"E",q:"Aceptación de CC BY-NC-ND 4.0, acceso abierto sin APC y cesión del derecho de primera publicación.",m:"No consta la aceptación de la licencia CC BY-NC-ND 4.0 ni de las condiciones de acceso abierto de la revista."},
+ {id:"E3",t:"Declaración de uso de inteligencia artificial",c:"E",q:"Declaración explícita sobre el uso de herramientas de inteligencia artificial generativa en la preparación del manuscrito, también cuando no se usaron. Si se usaron, se indican la herramienta y su versión, el propósito (redacción, traducción, corrección de estilo, análisis de datos, generación de tablas o figuras u otro), las secciones en que se empleó y la forma de supervisión humana. La IA no figura como autora y los autores asumen la responsabilidad plena del contenido.",m:"No consta la declaración sobre el uso de herramientas de inteligencia artificial generativa, o la declaración no indica la herramienta, el propósito, las secciones en que se empleó y la supervisión humana del contenido."}]}
 ];
-
 /* ================= RÚBRICA 2 ================= */
 const D1={id:"D1",t:"D1. Título, resumen y palabras clave",w:10,items:[
  {id:"1.1",t:"Título",n4:"Refleja con precisión el objeto, la población o el contexto y, cuando aplica, el enfoque o el tipo de estudio; es breve y sin jerga.",al:"El título es vago o general, no corresponde al contenido o promete más de lo que se aborda."},
@@ -347,7 +347,8 @@ const D7={id:"D7",t:"D7. Escritura, estructura y referencias",w:10,items:[
  {id:"7.4",t:"Referencias",n4:"Son pertinentes, actuales e incluyen las obras fundamentales, con predominio de fuentes arbitradas y formato APA 7.",al:"Las referencias están desactualizadas, hay autocitación excesiva o inconsistencias entre citas y lista."}]};
 const D8={id:"D8",t:"D8. Ética e integridad",w:5,items:[
  {id:"8.1",t:"Protección de participantes",k:true,n4:"Se informan el aval ético, el consentimiento y asentimiento cuando aplica, la anonimización y el manejo seguro de los datos.",al:"Participan menores sin consentimiento de los acudientes o se exponen datos identificables."},
- {id:"8.2",t:"Integridad",n4:"Las ideas se atribuyen correctamente y no hay indicios de manipulación, fragmentación o duplicación.",al:"Los datos no cuadran entre tablas o el estudio parece fragmentado."}]};
+ {id:"8.2",t:"Integridad",n4:"Las ideas se atribuyen correctamente y no hay indicios de manipulación, fragmentación o duplicación.",al:"Los datos no cuadran entre tablas o el estudio parece fragmentado."},
+ {id:"8.3",t:"Uso de inteligencia artificial",n4:"El uso declarado de IA generativa (herramienta, propósito y secciones) es coherente con lo que se observa en el texto y no sustituye la autoría intelectual, el análisis de los datos ni la interpretación de los resultados.",al:"Hay indicios de contenido generado con IA no declarado (referencias inexistentes o que no corresponden, afirmaciones sin fuente, texto genérico) o la IA se usó en tareas que comprometen la autoría."}]};
 const NOEMP={
  revision:{d3t:"D3. Rigor del protocolo de revisión",d45t:"D4 + D5. Síntesis y análisis de la evidencia",
   d3:[{id:"V1",t:"Pregunta y protocolo",k:true,n4:"La pregunta está formulada (PICO, PCC u otra) y el protocolo está declarado (PRISMA 2020, PRISMA-ScR), con registro si existe.",al:"No hay protocolo, o se nombra pero no se sigue."},
@@ -447,7 +448,7 @@ function decisionR1(){
   const v=S.r1.resp[it.id];
   if(!v){falt++;return}
   if(v==="NA")return;
-  if(it.c==="E"&&v==="N")elim.push(it.id);else if(v==="N"||v==="P")ajustes.push(it.id)}));
+  if(it.c==="E"&&(v==="N"||(v==="P"&&/^[DE]\d/.test(it.id))))elim.push(it.id);else if(v==="N"||v==="P")ajustes.push(it.id)}));
  if(elim.length)return {k:"rechazo",cls:"bad",txt:"Rechazo sin evaluación",det:"Criterios eliminatorios no cumplidos: "+elim.join(", ")+(falt?" · "+falt+" criterio(s) sin registrar":"")};
  if(falt)return {k:"pend",cls:"pend",txt:"Evaluación incompleta",det:"Faltan "+falt+" criterio(s) por registrar."};
  if(ajustes.length)return {k:"ajustes",cls:"warn",txt:"Devolver para ajustes",det:"Criterios por subsanar: "+ajustes.join(", ")};
@@ -472,6 +473,8 @@ function genJustR1(){
   const soloAlcance=elim.every(it=>["A1","A3","B1"].includes(it.id));
   if(soloAlcance)t+="\n\nEsta decisión responde a la falta de correspondencia con el enfoque y alcance de la revista y no constituye un juicio sobre la calidad del trabajo, que podría resultar pertinente para una publicación de otro campo.";
   else if(elim.some(it=>it.id==="C2"))t+="\n\nLa revista aplica la detección de similitudes con fines formativos y de protección de la originalidad. Se recomienda revisar las prácticas de citación y atribución antes de postular el trabajo a otra publicación.";
+  if(elim.some(it=>/^D\d/.test(it.id)))t+="\n\nEl incumplimiento de las normas de presentación indica que el manuscrito no se preparó conforme a las directrices para autores de la revista PANORAMA. Se recomienda revisarlas en su totalidad antes de una nueva postulación.";
+  if(elim.some(it=>/^E\d/.test(it.id)))t+="\n\nLas declaraciones éticas, la aceptación de las políticas editoriales y la declaración sobre el uso de inteligencia artificial son requisitos indispensables de la postulación, pues garantizan la protección de los participantes, la transparencia del proceso de investigación y la responsabilidad de los autores sobre el contenido.";
   t+="\n\nAgradecemos el interés en la revista PANORAMA.";
  }else if(d.k==="ajustes"){
   t=mayus(ref)+" cumple las condiciones de pertinencia temática y los criterios eliminatorios, pero requiere ajustes antes de remitirse a evaluación por pares. Se solicita atender los siguientes aspectos:\n"+lista(subs);
@@ -717,9 +720,9 @@ function plantillaR1(){
  let b=ENCAB()+W.h1("Rúbrica 1. Preevaluación editorial");
  b+=W.p("Instrumento para verificar la pertinencia temática, la tipología, las condiciones de postulación, las normas de presentación y las políticas de la revista antes de asignar evaluadores.",{al:"both"});
  b+=W.kv("Código OJS",LINEA)+W.kv("Título del manuscrito",LINEA+LINEA)+W.kv("Fecha de recepción",LINEA)+W.kv("Editor responsable",LINEA)+W.kv("Tipología declarada",LINEA)+W.kv("Subárea",LINEA)+W.kv("Similitud Compilatio (%)",LINEA);
- b+=W.h2("Instrucciones")+W.txt("Registro: C cumple · P cumple parcialmente · N no cumple · NA no aplica.\nCarácter: Eliminatorio (si se marca N, el manuscrito se rechaza sin evaluación) · Subsanable (si se marca P o N, se devuelve para ajustes) · Informativo y Valoración editorial (no inciden en la decisión, pero se registran).\nEn la columna de observaciones, anote la evidencia y su ubicación en el manuscrito solo cuando el registro sea P o N; si es C o NA, escriba «No aplica (NA)».");
+ b+=W.h2("Instrucciones")+W.txt("Registro: C cumple · P cumple parcialmente · N no cumple · NA no aplica.\nCarácter: Eliminatorio (si se marca N, el manuscrito se rechaza sin evaluación; si se marca P, se devuelve para ajustes). Las normas de presentación (D) y la ética, las políticas y el uso de IA (E) son eliminatorios · Subsanable (si se marca P o N, se devuelve para ajustes) · Informativo y Valoración editorial (no inciden en la decisión, pero se registran).\nEn la columna de observaciones, anote la evidencia y su ubicación en el manuscrito solo cuando el registro sea P o N; si es C o NA, escriba «No aplica (NA)».");
  R1.forEach(s=>{b+=W.h3(s.s)+W.tabla(["Nº","Criterio","Qué verificar","Carácter","Registro","Observación"],s.items.map(it=>[it.id,it.t,it.q,CAR[it.c],"☐ C   ☐ P\n☐ N   ☐ NA",""]),[600,2300,5200,1300,1500,2780])});
- b+=W.h2("Regla de decisión")+W.txt("1. Rechazo sin evaluación: algún criterio eliminatorio con registro N.\n2. Devolución para ajustes: ningún eliminatorio en N, pero algún subsanable (o eliminatorio) con registro P o N.\n3. Envío a evaluación por pares: todos los criterios eliminatorios y subsanables con registro C o NA.");
+ b+=W.h2("Regla de decisión")+W.txt("1. Rechazo sin evaluación: algún criterio eliminatorio con registro N, o algún criterio de las secciones D (Normas de presentación) o E (Ética, políticas y uso de IA) con registro P.\n2. Devolución para ajustes: ningún criterio en la condición anterior, pero algún subsanable con registro P o N, o algún eliminatorio de las secciones A, B o C con registro P.\n3. Envío a evaluación por pares: todos los criterios eliminatorios y subsanables con registro C o NA.");
  b+=W.h2("Decisión")+W.p("☐ Enviar a evaluación por pares        ☐ Devolver para ajustes        ☐ Rechazo sin evaluación");
  b+=W.h3("Justificación (criterios incumplidos, evidencia y motivo)")+caja(8);
  b+=W.h3("Observaciones para el autor")+caja(5);
@@ -772,7 +775,8 @@ const LISTA_OJS=[
  "El texto usa Times New Roman 12 o Arial 11, el interlineado y la sangría indicados para la tipología, y niveles de titulación, tablas, figuras, citas y referencias según las normas APA (7.ª ed.).",
  "Todas las citas están en la lista de referencias y todas las referencias se citan en el texto.",
  "Si el estudio involucra personas, se declaran el aval ético y el consentimiento informado, y el asentimiento y el consentimiento de los acudientes cuando participan menores.",
- "Los autores aceptan la publicación en acceso abierto bajo la licencia CC BY-NC-ND 4.0, sin costos de envío ni de procesamiento."];
+  "Los autores aceptan la publicación en acceso abierto bajo la licencia CC BY-NC-ND 4.0, sin costos de envío ni de procesamiento.",
+ "Se declara si se usaron herramientas de inteligencia artificial generativa en la preparación del manuscrito. Si se usaron, se indican la herramienta y su versión, el propósito, las secciones y la supervisión humana; la IA no figura como autora y los autores asumen la responsabilidad del contenido."];
 function guiaOJS(){
  let b=ENCAB()+W.h1("Guía para configurar los formularios de evaluación en OJS");
  b+=W.txt("Esta guía traslada las rúbricas de la revista PANORAMA a la configuración de OJS. Las tablas indican el texto exacto de cada ítem para copiarlo y pegarlo.");
